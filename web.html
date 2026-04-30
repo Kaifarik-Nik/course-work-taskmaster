@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Веб-разработка - TaskMaster</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/category.css">
+    <link rel="stylesheet" href="css/cards.css">
+</head>
+<body>
+    <main class="main">
+        <div class="category-page">
+            <div class="container">
+                <div class="category-page__header">
+                    <h2 class="category-page__title">🌐 Веб-разработка</h2>
+                    <p class="category-page__description">Создание и доработка сайтов, веб-приложений, интернет-магазинов</p>
+                </div>
+
+                <div class="category__filters">
+                    <select id="sortBy" class="filter__select">
+                        <option value="default">Сортировать по умолчанию</option>
+                        <option value="price-asc">Цена: по возрастанию</option>
+                        <option value="price-desc">Цена: по убыванию</option>
+                    </select>
+                    
+                    <input type="number" id="minPrice" class="filter__input" placeholder="Мин. цена">
+                    <input type="number" id="maxPrice" class="filter__input" placeholder="Макс. цена">
+                    
+                    <button class="filter__button" onclick="filterProducts()">Применить</button>
+                    <button class="filter__button filter__button--clear" onclick="clearFilters()">Сбросить</button>
+                </div>
+
+                <div class="products__grid">
+                    <div class="product-card" data-id="101" data-price="30000">
+                        <a href="web/website.html" class="product-card__link">
+                            <div class="product-card__image">
+                                <img src="/images/website.png" alt="Сайт-визитка" style="width:100%;height:100%;object-fit:cover;">
+                            </div>
+                            <div class="product-card__content">
+                                <h3 class="product-card__title">Сайт-визитка</h3>
+                                <p class="product-card__description">Небольшой сайт для бизнеса или личности</p>
+                                <div class="product-card__specs">
+                                    <span class="spec">📱 Адаптивный</span>
+                                    <span class="spec">📄 3-5 страниц</span>
+                                    <span class="spec">⏱ 5 дней</span>
+                                </div>
+                                <div class="product-card__footer">
+                                    <div class="product-card__price">30 000 ₽</div>
+                                    <button class="product-card__button" onclick="addToCartFromCard(this)">В корзину</button>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="product-card" data-id="102" data-price="90000">
+                        <a href="web/ecommerce.html" class="product-card__link">
+                            <div class="product-card__image">
+                                <img src="/images/ecommerce.png" alt="Интернет-магазин" style="width:100%;height:100%;object-fit:cover;">
+                            </div>
+                            <div class="product-card__content">
+                                <h3 class="product-card__title">Интернет-магазин</h3>
+                                <p class="product-card__description">Полноценный магазин с корзиной и оплатой</p>
+                                <div class="product-card__specs">
+                                    <span class="spec">🛒 Корзина</span>
+                                    <span class="spec">💳 Оплата</span>
+                                    <span class="spec">📦 До 500 товаров</span>
+                                </div>
+                                <div class="product-card__footer">
+                                    <div class="product-card__price">90 000 ₽</div>
+                                    <button class="product-card__button" onclick="addToCartFromCard(this)">В корзину</button>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="product-card" data-id="103" data-price="25000">
+                        <a href="web/landing.html" class="product-card__link">
+                            <div class="product-card__image">
+                                <img src="/images/landing.png" alt="Landing Page" style="width:100%;height:100%;object-fit:cover;">
+                            </div>
+                            <div class="product-card__content">
+                                <h3 class="product-card__title">Landing Page</h3>
+                                <p class="product-card__description">Одностраничный сайт для продажи</p>
+                                <div class="product-card__specs">
+                                    <span class="spec">🎯 Высокая конверсия</span>
+                                    <span class="spec">📱 Адаптив</span>
+                                    <span class="spec">⏱ 4 дня</span>
+                                </div>
+                                <div class="product-card__footer">
+                                    <div class="product-card__price">25 000 ₽</div>
+                                    <button class="product-card__button" onclick="addToCartFromCard(this)">В корзину</button>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="product-card" data-id="105" data-price="120000">
+                        <a href="web/crm.html" class="product-card__link">
+                            <div class="product-card__image">
+                                <img src="/images/crm.png" alt="CRM система" style="width:100%;height:100%;object-fit:cover;">
+                            </div>
+                            <div class="product-card__content">
+                                <h3 class="product-card__title">CRM для бизнеса</h3>
+                                <p class="product-card__description">Система учета клиентов и сделок</p>
+                                <div class="product-card__specs">
+                                    <span class="spec">👥 Клиенты</span>
+                                    <span class="spec">📊 Отчеты</span>
+                                    <span class="spec">🔐 Авторизация</span>
+                                </div>
+                                <div class="product-card__footer">
+                                    <div class="product-card__price">120 000 ₽</div>
+                                    <button class="product-card__button" onclick="addToCartFromCard(this)">В корзину</button>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="product-card" data-id="106" data-price="40000">
+                        <a href="web/frontend.html" class="product-card__link">
+                            <div class="product-card__image">
+                                <img src="/images/frontend.png" alt="Frontend разработка" style="width:100%;height:100%;object-fit:cover;">
+                            </div>
+                            <div class="product-card__content">
+                                <h3 class="product-card__title">Frontend разработка</h3>
+                                <p class="product-card__description">Разработка интерфейсов на React/Vue</p>
+                                <div class="product-card__specs">
+                                    <span class="spec">⚛️ React/Vue</span>
+                                    <span class="spec">📱 Адаптив</span>
+                                    <span class="spec">✨ Анимация</span>
+                                </div>
+                                <div class="product-card__footer">
+                                    <div class="product-card__price">40 000 ₽</div>
+                                    <button class="product-card__button" onclick="addToCartFromCard(this)">В корзину</button>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="product-card" data-id="107" data-price="50000">
+                        <a href="web/backend.html" class="product-card__link">
+                            <div class="product-card__image">
+                                <img src="/images/backend.png" alt="Backend разработка" style="width:100%;height:100%;object-fit:cover;">
+                            </div>
+                            <div class="product-card__content">
+                                <h3 class="product-card__title">Backend разработка</h3>
+                                <p class="product-card__description">API, базы данных, бизнес-логика</p>
+                                <div class="product-card__specs">
+                                    <span class="spec">🐘 PHP/Python</span>
+                                    <span class="spec">🗄️ MySQL/PostgreSQL</span>
+                                    <span class="spec">🔐 Безопасность</span>
+                                </div>
+                                <div class="product-card__footer">
+                                    <div class="product-card__price">50 000 ₽</div>
+                                    <button class="product-card__button" onclick="addToCartFromCard(this)">В корзину</button>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script src="js/include.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

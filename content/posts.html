@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Посты для соцсетей - TaskMaster</title>
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/product.css">
+</head>
+<body>
+    <main class="main">
+        <div class="product-page">
+            <div class="container">
+                <div class="product-page__container">
+                    <div class="product__gallery">
+                        <div class="product__main-image">
+                            <img src="../images/posts.png" alt="posts">
+                        </div>
+                    </div>
+
+
+                    <div class="product__info">
+                        <h1 class="product__title">Посты для соцсетей</h1>
+                        
+                        <div class="product__rating">
+                            <span class="rating__stars">★★★★★</span>
+                            <span class="rating__count">(52 отзыва)</span>
+                        </div>
+
+                        <div class="product__price">3 000 ₽</div>
+
+                        <div class="product__specs">
+                            <h2 class="specs__title">Характеристики услуги:</h2>
+                            <ul class="specs__list">
+                                <li class="specs__item"><span class="specs__label">Срок выполнения:</span><span class="specs__value">2 рабочих дня</span></li>
+                                <li class="specs__item"><span class="specs__label">Количество:</span><span class="specs__value">5 постов</span></li>
+                                <li class="specs__item"><span class="specs__label">Площадки:</span><span class="specs__value">VK, Telegram, Instagram*, Дзен</span></li>
+                                <li class="specs__item"><span class="specs__label">Типы постов:</span><span class="specs__value">Продающие, вовлекающие, экспертные</span></li>
+                                <li class="specs__item"><span class="specs__label">Правки:</span><span class="specs__value">2 бесплатных круга правок</span></li>
+                            </ul>
+                        </div>
+
+                        <div class="product__quantity">
+                            <label for="productQuantity">Количество:</label>
+                            <input type="number" id="productQuantity" class="quantity__input" value="1" min="1" max="10">
+                        </div>
+
+                        <div class="product__actions">
+                            <button class="button button--primary button--large" id="addToCartBtn">Добавить в корзину</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product__description">
+                    <h2 class="description__title">Описание услуги</h2>
+                    <div class="description__content">
+                        <p>Качественные посты для социальных сетей, которые вовлекают аудиторию, повышают узнаваемость бренда и увеличивают продажи.</p>
+                        
+                        <h3>Площадки:</h3>
+                        <ul>
+                            <li>📱 <strong>ВКонтакте</strong> — посты, сторис, клипы</li>
+                            <li>✈️ <strong>Telegram</strong> — посты, каналы, чаты</li>
+                            <li>📸 <strong>Instagram*</strong> — посты, Stories, Reels (*продукт Meta, признан экстремистским в РФ)</li>
+                            <li>📰 <strong>Дзен и YouTube</strong> — адаптация текстов под формат платформы</li>
+                        </ul>
+
+                        <h3>Что входит в услугу:</h3>
+                        <ul>
+                            <li>Анализ целевой аудитории и тональности</li>
+                            <li>Разработка контент-плана (темы постов)</li>
+                            <li>Написание 5 постов с учетом площадки</li>
+                            <li>Создание вовлекающих вопросов и призывов к действию</li>
+                            <li>Хештеги и рекомендации по визуалу</li>
+                            <li>Адаптация под формат площадки</li>
+                            <li>2 круга правок бесплатно</li>
+                        </ul>
+
+                        <h3>Типы постов:</h3>
+                        <ul>
+                            <li>💰 Продающие (презентация товара/услуги)</li>
+                            <li>💬 Вовлекающие (опросы, обсуждения, конкурсы)</li>
+                            <li>🎓 Экспертные (полезная информация, советы)</li>
+                            <li>🏢 Имиджевые (о компании, сотрудниках, процессе)</li>
+                        </ul>
+
+                        <h3>Процесс работы:</h3>
+                        <ol>
+                            <li>Заполнение брифа</li>
+                            <li>Согласование тем постов</li>
+                            <li>Написание и согласование</li>
+                            <li>Сдача готовых постов</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <script src="../js/include.js"></script>
+    <script src="../js/main.js"></script>
+    
+    <script>
+        document.getElementById('addToCartBtn').addEventListener('click', function() {
+            const quantity = parseInt(document.getElementById('productQuantity').value) || 1;
+
+            // Получаем ссылку на картинку
+            const productImage = document.querySelector('.product__main-image img');
+            const imageUrl = productImage ? productImage.src : '';
+
+            const product = {
+                id: 402,
+                name: document.querySelector('.product__title').textContent,
+                price: extractPrice(document.querySelector('.product__price').textContent),
+                description: "Посты для VK, Telegram, Instagram",
+                image: "📱",
+                imageUrl: imageUrl,
+                link: window.location.pathname  // для ссылки на страницу товара
+            };
+            
+            for (let i = 0; i < quantity; i++) {
+                cart.addItem(product);
+            }
+        });
+    </script>
+</body>
+</html>

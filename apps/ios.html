@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iOS приложение - TaskMaster</title>
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/product.css">
+</head>
+<body>
+    <main class="main">
+        <div class="product-page">
+            <div class="container">
+                <div class="product-page__container">
+                    <div class="product__gallery">
+                        <div class="product__main-image">
+                            <img src="../images/ios-app.png" alt="ios-app">
+                        </div>
+                    </div>
+
+                    <div class="product__info">
+                        <h1 class="product__title">iOS приложение</h1>
+                        
+                        <div class="product__rating">
+                            <span class="rating__stars">★★★★★</span>
+                            <span class="rating__count">(15 отзывов)</span>
+                        </div>
+
+                        <div class="product__price">200 000 ₽</div>
+
+                        <div class="product__specs">
+                            <h2 class="specs__title">Характеристики услуги:</h2>
+                            <ul class="specs__list">
+                                <li class="specs__item"><span class="specs__label">Срок выполнения:</span><span class="specs__value">от 30 дней</span></li>
+                                <li class="specs__item"><span class="specs__label">Технологии:</span><span class="specs__value">Swift, UIKit, SwiftUI</span></li>
+                                <li class="specs__item"><span class="specs__label">Платформа:</span><span class="specs__value">iPhone, iPad, Apple Watch</span></li>
+                                <li class="specs__item"><span class="specs__label">Публикация:</span><span class="specs__value">Помощь в публикации в App Store</span></li>
+                                <li class="specs__item"><span class="specs__label">Правки:</span><span class="specs__value">2 бесплатных круга правок</span></li>
+                            </ul>
+                        </div>
+
+                        <div class="product__quantity">
+                            <label for="productQuantity">Количество:</label>
+                            <input type="number" id="productQuantity" class="quantity__input" value="1" min="1" max="10">
+                        </div>
+
+                        <div class="product__actions">
+                            <button class="button button--primary button--large" id="addToCartBtn">Добавить в корзину</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product__description">
+                    <h2 class="description__title">Описание услуги</h2>
+                    <div class="description__content">
+                        <p>Разработка нативных приложений для экосистемы Apple. Высокая производительность, безупречный дизайн и полная интеграция с iOS.</p>
+                        
+                        <h3>Что входит в услугу:</h3>
+                        <ul>
+                            <li>Анализ требований и проектирование</li>
+                            <li>Дизайн интерфейса в стиле Apple</li>
+                            <li>Разработка на Swift</li>
+                            <li>Интеграция с API и сервисами</li>
+                            <li>Работа с базами данных</li>
+                            <li>Тестирование и отладка</li>
+                            <li>Подготовка к публикации в App Store</li>
+                            <li>🔧 <strong>Гибкость:</strong> На базе нативного приложения можно реализовать CRM, систему бронирования, корпоративный портал или мессенджер. Доработки обсуждаются индивидуально.</li>
+                        </ul>
+
+                        <h3>Для кого подходит:</h3>
+                        <ul>
+                            <li>Бизнес, ориентированный на пользователей Apple</li>
+                            <li>Стартапы с мобильным продуктом</li>
+                            <li>Корпоративные приложения</li>
+                            <li>Финтех, MedTech, E-commerce</li>
+                            <li>CRM и системы управления</li>
+                            <li>Сервисы бронирования и доставки</li>
+                        </ul>
+
+                        <h3>Процесс работы:</h3>
+                        <ol>
+                            <li>Бриф и анализ требований</li>
+                            <li>Проектирование архитектуры</li>
+                            <li>Дизайн интерфейса</li>
+                            <li>Разработка и интеграция</li>
+                            <li>Тестирование</li>
+                            <li>Публикация в App Store</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <script src="../js/include.js"></script>
+    <script src="../js/main.js"></script>
+    
+    <script>
+        document.getElementById('addToCartBtn').addEventListener('click', function() {
+            const quantity = parseInt(document.getElementById('productQuantity').value) || 1;
+
+            // Получаем ссылку на картинку
+            const productImage = document.querySelector('.product__main-image img');
+            const imageUrl = productImage ? productImage.src : '';
+
+            const product = {
+                id: 201,
+                name: document.querySelector('.product__title').textContent,
+                price: extractPrice(document.querySelector('.product__price').textContent),
+                description: "Нативное приложение для iPhone и iPad, возможность расширения функционала",
+                image: "🍎",
+                imageUrl: imageUrl,
+                link: window.location.pathname  // для ссылки на страницу товара
+            };
+            
+            for (let i = 0; i < quantity; i++) {
+                cart.addItem(product);
+            }
+        });
+    </script>
+</body>
+</html>

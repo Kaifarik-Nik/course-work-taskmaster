@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Разработка приложений - TaskMaster</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/category.css">
+    <link rel="stylesheet" href="css/cards.css">
+</head>
+<body>
+    <main class="main">
+        <div class="category-page">
+            <div class="container">
+                <div class="category-page__header">
+                    <h2 class="category-page__title">📱 Разработка приложений</h2>
+                    <p class="category-page__description">Мобильные и десктопные приложения, игры, боты</p>
+                </div>
+
+                <div class="category__filters">
+                    <select id="sortBy" class="filter__select">
+                        <option value="default">Сортировать по умолчанию</option>
+                        <option value="price-asc">Цена: по возрастанию</option>
+                        <option value="price-desc">Цена: по убыванию</option>
+                    </select>
+                    
+                    <input type="number" id="minPrice" class="filter__input" placeholder="Мин. цена">
+                    <input type="number" id="maxPrice" class="filter__input" placeholder="Макс. цена">
+                    
+                    <button class="filter__button" onclick="filterProducts()">Применить</button>
+                    <button class="filter__button filter__button--clear" onclick="clearFilters()">Сбросить</button>
+                </div>
+
+                <div class="products__grid">
+                    <div class="product-card" data-id="201" data-price="200000">
+                        <a href="apps/ios.html" class="product-card__link">
+                            <div class="product-card__image">
+                                <img src="/images/ios-app.png" alt="iOS приложение" style="width:100%;height:100%;object-fit:cover;">
+                            </div>
+                            <div class="product-card__content">
+                                <h3 class="product-card__title">iOS приложение</h3>
+                                <p class="product-card__description">Нативное приложение для iPhone и iPad</p>
+                                <div class="product-card__specs">
+                                    <span class="spec">🍎 Swift</span>
+                                    <span class="spec">📱 Под ключ</span>
+                                    <span class="spec">⏱ От 30 дней</span>
+                                </div>
+                                <div class="product-card__footer">
+                                    <div class="product-card__price">200 000 ₽</div>
+                                    <button class="product-card__button" onclick="addToCartFromCard(this)">В корзину</button>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="product-card" data-id="202" data-price="180000">
+                        <a href="apps/android.html" class="product-card__link">
+                            <div class="product-card__image">
+                                <img src="/images/android-app.png" alt="Android приложение" style="width:100%;height:100%;object-fit:cover;">
+                            </div>
+                            <div class="product-card__content">
+                                <h3 class="product-card__title">Android приложение</h3>
+                                <p class="product-card__description">Нативное приложение для Android</p>
+                                <div class="product-card__specs">
+                                    <span class="spec">🤖 Kotlin/Java</span>
+                                    <span class="spec">📱 Под ключ</span>
+                                    <span class="spec">⏱ От 30 дней</span>
+                                </div>
+                                <div class="product-card__footer">
+                                    <div class="product-card__price">180 000 ₽</div>
+                                    <button class="product-card__button" onclick="addToCartFromCard(this)">В корзину</button>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="product-card" data-id="203" data-price="150000">
+                        <a href="apps/crossplatform.html" class="product-card__link">
+                            <div class="product-card__image">
+                                <img src="/images/crossplatform.png" alt="Кроссплатформенное приложение" style="width:100%;height:100%;object-fit:cover;">
+                            </div>
+                            <div class="product-card__content">
+                                <h3 class="product-card__title">Кроссплатформенное приложение</h3>
+                                <p class="product-card__description">Сразу на iOS и Android (Flutter/React Native)</p>
+                                <div class="product-card__specs">
+                                    <span class="spec">📱 iOS/Android</span>
+                                    <span class="spec">⚡ Быстро</span>
+                                    <span class="spec">⏱ 25 дней</span>
+                                </div>
+                                <div class="product-card__footer">
+                                    <div class="product-card__price">150 000 ₽</div>
+                                    <button class="product-card__button" onclick="addToCartFromCard(this)">В корзину</button>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="product-card" data-id="204" data-price="120000">
+                        <a href="apps/desktop.html" class="product-card__link">
+                            <div class="product-card__image">
+                                <img src="/images/desktop-app.png" alt="Десктопное приложение" style="width:100%;height:100%;object-fit:cover;">
+                            </div>
+                            <div class="product-card__content">
+                                <h3 class="product-card__title">Десктопное приложение для Windows</h3>
+                                <p class="product-card__description">Программа для компьютера на C#/Python</p>
+                                <div class="product-card__specs">
+                                    <span class="spec">🪟 Windows</span>
+                                    <span class="spec">💻 Интерфейс</span>
+                                    <span class="spec">⏱ От 20 дней</span>
+                                </div>
+                                <div class="product-card__footer">
+                                    <div class="product-card__price">120 000 ₽</div>
+                                    <button class="product-card__button" onclick="addToCartFromCard(this)">В корзину</button>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="product-card" data-id="207" data-price="20000">
+                        <a href="apps/telegram-bot.html" class="product-card__link">
+                            <div class="product-card__image">
+                                <img src="/images/telegram-bot.png" alt="Telegram бот" style="width:100%;height:100%;object-fit:cover;">
+                            </div>
+                            <div class="product-card__content">
+                                <h3 class="product-card__title">Telegram бот</h3>
+                                <p class="product-card__description">Бот для бизнеса, уведомлений, игр</p>
+                                <div class="product-card__specs">
+                                    <span class="spec">📱 Команды</span>
+                                    <span class="spec">🗄️ База данных</span>
+                                    <span class="spec">⏱ 5 дней</span>
+                                </div>
+                                <div class="product-card__footer">
+                                    <div class="product-card__price">20 000 ₽</div>
+                                    <button class="product-card__button" onclick="addToCartFromCard(this)">В корзину</button>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="product-card" data-id="208" data-price="35000">
+                        <a href="apps/shop-bot.html" class="product-card__link">
+                            <div class="product-card__image">
+                                <img src="/images/shop-bot.png" alt="Бот-магазин" style="width:100%;height:100%;object-fit:cover;">
+                            </div>
+                            <div class="product-card__content">
+                                <h3 class="product-card__title">Бот-магазин с оплатой</h3>
+                                <p class="product-card__description">Прием заказов в Telegram с оплатой</p>
+                                <div class="product-card__specs">
+                                    <span class="spec">💳 Оплата</span>
+                                    <span class="spec">🛒 Корзина</span>
+                                    <span class="spec">📦 Уведомления</span>
+                                </div>
+                                <div class="product-card__footer">
+                                    <div class="product-card__price">35 000 ₽</div>
+                                    <button class="product-card__button" onclick="addToCartFromCard(this)">В корзину</button>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script src="js/include.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

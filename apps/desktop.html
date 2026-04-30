@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Десктопное приложение - TaskMaster</title>
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/product.css">
+</head>
+<body>
+    <main class="main">
+        <div class="product-page">
+            <div class="container">
+                <div class="product-page__container">
+                    <div class="product__gallery">
+                        <div class="product__main-image">
+                            <img src="../images/desktop-app.png" alt="desktop-app">
+                        </div>
+                    </div>
+
+                    <div class="product__info">
+                        <h1 class="product__title">Десктопное приложение</h1>
+                        
+                        <div class="product__rating">
+                            <span class="rating__stars">★★★★★</span>
+                            <span class="rating__count">(10 отзывов)</span>
+                        </div>
+
+                        <div class="product__price">120 000 ₽</div>
+
+                        <div class="product__specs">
+                            <h2 class="specs__title">Характеристики услуги:</h2>
+                            <ul class="specs__list">
+                                <li class="specs__item">
+                                    <span class="specs__label">Срок выполнения:</span>
+                                    <span class="specs__value">от 20 дней</span>
+                                </li>
+                                <li class="specs__item">
+                                    <span class="specs__label">Технологии:</span>
+                                    <span class="specs__value">Electron, Python, C#, Java</span>
+                                </li>
+                                <li class="specs__item">
+                                    <span class="specs__label">Платформы:</span>
+                                    <span class="specs__value">Windows, macOS, Linux</span>
+                                </li>
+                                <li class="specs__item">
+                                    <span class="specs__label">Интерфейс:</span>
+                                    <span class="specs__value">Нативный или веб-технологии</span>
+                                </li>
+                                <li class="specs__item">
+                                    <span class="specs__label">Правки:</span>
+                                    <span class="specs__value">2 бесплатных круга правок</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="product__quantity">
+                            <label for="productQuantity">Количество:</label>
+                            <input type="number" id="productQuantity" class="quantity__input" value="1" min="1" max="10">
+                        </div>
+
+                        <div class="product__actions">
+                            <button class="button button--primary button--large" id="addToCartBtn">Добавить в корзину</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product__description">
+                    <h2 class="description__title">Описание услуги</h2>
+                    <div class="description__content">
+                        <p>Десктопные приложения для Windows, macOS и Linux. Мощные, производительные программы с удобным интерфейсом и полным доступом к ресурсам компьютера.</p>
+                        
+                        <h3>Что входит в услугу:</h3>
+                        <ul>
+                            <li>Анализ требований и проектирование</li>
+                            <li>Разработка пользовательского интерфейса</li>
+                            <li>Реализация бизнес-логики</li>
+                            <li>Работа с файловой системой</li>
+                            <li>Интеграция с API и сервисами</li>
+                            <li>Автообновление приложения</li>
+                            <li>Создание установщика</li>
+                        </ul>
+
+                        <h3>Для кого подходит:</h3>
+                        <ul>
+                            <li>Корпоративные решения для офиса</li>
+                            <li>Специализированное ПО для бизнеса</li>
+                            <li>Утилиты и инструменты</li>
+                            <li>ERP и учетные системы</li>
+                        </ul>
+
+                        <h3>Процесс работы:</h3>
+                        <ol>
+                            <li>Бриф и анализ требований</li>
+                            <li>Проектирование архитектуры</li>
+                            <li>Разработка и интеграция</li>
+                            <li>Тестирование на целевых платформах</li>
+                            <li>Создание установщика и дистрибуция</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <script src="../js/include.js"></script>
+    <script src="../js/main.js"></script>
+    
+    <script>
+        document.getElementById('addToCartBtn').addEventListener('click', function() {
+            const quantity = parseInt(document.getElementById('productQuantity').value) || 1;
+
+            // Получаем ссылку на картинку
+            const productImage = document.querySelector('.product__main-image img');
+            const imageUrl = productImage ? productImage.src : '';
+            
+            const product = {
+                id: 204,
+                name: document.querySelector('.product__title').textContent,
+                price: extractPrice(document.querySelector('.product__price').textContent),
+                description: "Программа для Windows/macOS/Linux",
+                image: "💻",
+                imageUrl: imageUrl,
+                link: window.location.pathname  // для ссылки на страницу товара
+            };
+            
+            for (let i = 0; i < quantity; i++) {
+                cart.addItem(product);
+            }
+        });
+    </script>
+</body>
+</html>

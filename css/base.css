@@ -1,0 +1,531 @@
+/* ========== ОБЩИЕ СТИЛИ ========== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background: #f5f5f5;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ========== HEADER ========== */
+.header {
+    background: #fff;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header__container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+}
+
+.header__logo a {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: #333;
+    font-size: 24px;
+    font-weight: bold;
+    gap: 12px;
+}
+
+.header__logo a:hover .logo__text {
+    color: #3498db;
+    transition: color 0.3s ease;
+}
+
+.logo__link {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    gap: 12px;
+}
+
+.logo__svg {
+    width: 44px;
+    height: 44px;
+}
+
+.logo__circle {
+    transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.logo__ring {
+    stroke-dasharray: 264;
+    stroke-dashoffset: 264;
+    transition: stroke-dashoffset 0.5s ease;
+}
+
+.logo__letters {
+    font-size: 42px;
+    font-weight: 800;
+    transition: transform 0.2s ease;
+}
+
+/* Ховер-эффекты */
+.logo__link:hover .logo__circle {
+    transform: scale(1.02);
+    filter: url(#glow);
+}
+
+.logo__link:hover .logo__ring {
+    stroke-dashoffset: 0;
+}
+
+.logo__link:hover .logo__letters {
+    transform: scale(1.02);
+}
+
+.logo__link:hover .logo__text {
+    color: #667eea;
+}
+
+.logo__text {
+    color: #2c3e50;
+    font-weight: 700;
+    font-size: 22px;
+    letter-spacing: 0.5px;
+    transition: color 0.3s ease;
+}
+
+.nav__list {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.nav__link {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.nav__link:hover,
+.nav__link--active {
+    color: #3498db;
+}
+
+.header__contacts {
+    display: flex;
+    flex-direction: column;
+}
+
+.contacts__phone,
+.contacts__email {
+    text-decoration: none;
+    color: #666;
+    font-size: 14px;
+    transition: color 0.3s ease;
+}
+
+.contacts__phone:hover,
+.contacts__email:hover {
+    color: #3498db;
+}
+
+.header__actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.actions__cart {
+    position: relative;
+    text-decoration: none;
+    font-size: 24px;
+}
+
+.cart__count {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: #e74c3c;
+    color: white;
+    font-size: 12px;
+    padding: 2px 6px;
+    border-radius: 50%;
+}
+
+.actions__login {
+    text-decoration: none;
+    color: #fff;
+    background: #3498db;
+    padding: 8px 16px;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+}
+
+.actions__login:hover {
+    background: #2980b9;
+    transform: translateY(-2px);
+}
+
+/* ========== FOOTER ========== */
+.footer {
+    background: #2c3e50;
+    color: #fff;
+    padding: 50px 0 20px;
+    margin-top: 60px;
+}
+
+.footer__container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+.footer__title {
+    margin-bottom: 20px;
+    font-size: 18px;
+}
+
+.footer__list {
+    list-style: none;
+}
+
+.footer__list li {
+    margin-bottom: 10px;
+}
+
+.footer__list a {
+    color: #bdc3c7;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer__list a:hover {
+    color: #3498db;
+}
+
+.footer__logo {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.footer__copyright,
+.footer__developer {
+    color: #bdc3c7;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.social__links {
+    display: flex;
+    gap: 15px;
+}
+
+.social__link {
+    color: #fff;
+    text-decoration: none;
+    padding: 8px 15px;
+    background: #34495e;
+    border-radius: 5px;
+    transition: background 0.3s ease;
+}
+
+.social__link:hover {
+    background: #3498db;
+}
+
+/* ========== КНОПКИ ========== */
+.button {
+    display: inline-block;
+    padding: 12px 30px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border: none;
+}
+
+.button--primary {
+    background: #fff;
+    color: #764ba2;
+}
+
+.button--primary:hover {
+    background: #f0f0f0;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.button--secondary {
+    background: #ecf0f1;
+    color: #333;
+    border: 1px solid #ddd;
+}
+
+.button--secondary:hover {
+    background: #bdc3c7;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.button--small {
+    padding: 5px 15px;
+    font-size: 14px;
+}
+
+.button--large {
+    padding: 15px 40px;
+    font-size: 18px;
+}
+
+/* ========== АНИМАЦИИ ========== */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* ========== УВЕДОМЛЕНИЯ ========== */
+.notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #27ae60;
+    color: white;
+    padding: 15px 25px;
+    border-radius: 5px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    z-index: 1000;
+    animation: slideIn 0.3s ease;
+}
+
+/* ========== MAIN ========== */
+.main {
+    min-height: calc(100vh - 400px);
+}
+
+/* ========== БАЗОВАЯ МОБИЛЬНАЯ АДАПТИВНОСТЬ ========== */
+/* Эти стили работают для ВСЕХ страниц сайта */
+
+/* Планшеты и мобильные устройства (до 992px) */
+@media (max-width: 992px) {
+    .container {
+        padding: 0 16px;
+    }
+    
+    /* Шапка */
+    .header__container {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+    
+    .header__nav {
+        order: 3;
+        width: 100%;
+    }
+    
+    .nav__list {
+        justify-content: center;
+        gap: 20px;
+    }
+    
+    .header__contacts {
+        flex-direction: row;
+        gap: 15px;
+    }
+    
+    /* Футер */
+    .footer__container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px;
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        font-size: 14px;
+    }
+    
+    .container {
+        padding: 0 12px;
+    }
+    
+    /* Шапка */
+    .header__container {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .header__logo a {
+        justify-content: center;
+    }
+    
+    .nav__list {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+    
+    .nav__link {
+        font-size: 14px;
+    }
+    
+    .header__contacts {
+        justify-content: center;
+        font-size: 12px;
+    }
+    
+    .contacts__phone,
+    .contacts__email {
+        font-size: 12px;
+    }
+    
+    .header__actions {
+        justify-content: center;
+    }
+    
+    .actions__login {
+        padding: 6px 12px;
+        font-size: 13px;
+    }
+    
+    /* Кнопки */
+    .button {
+        padding: 10px 20px;
+        font-size: 14px;
+    }
+    
+    .button--large {
+        padding: 12px 24px;
+        font-size: 16px;
+    }
+    
+    /* Футер */
+    .footer {
+        margin-top: 40px;
+        padding: 40px 0 20px;
+    }
+    
+    .footer__container {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 25px;
+    }
+    
+    .footer__list {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+    
+    .footer__list li {
+        margin-bottom: 0;
+    }
+    
+    .social__links {
+        justify-content: center;
+    }
+    
+    /* Заголовки секций */
+    .section__title {
+        font-size: 28px !important;
+        margin-bottom: 30px !important;
+    }
+    
+    /* Уведомления */
+    .notification {
+        left: 16px;
+        right: 16px;
+        top: 16px;
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 0 12px;
+    }
+    
+    .logo__text {
+        font-size: 18px;
+    }
+    
+    .logo__image {
+        width: 30px;
+        height: 30px;
+    }
+
+    .header__logo a {
+        gap: 8px;
+    }
+    
+    .logo__image {
+        width: 30px;
+        height: 30px;
+    }
+    
+    .logo__text {
+        font-size: 18px;
+    }
+
+    .nav__list {
+        gap: 8px;
+    }
+    
+    .nav__link {
+        font-size: 12px;
+    }
+    
+    .section__title {
+        font-size: 24px !important;
+    }
+    
+    /* Предотвращаем масштабирование на iOS */
+    input, select, textarea, button {
+        font-size: 16px;
+    }
+}
+
+/* Плавная прокрутка */
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+}
+
+/* Безопасная зона для iPhone X+ */
+@supports (padding: max(0px)) {
+    @media (max-width: 768px) {
+        .container {
+            padding-left: max(12px, env(safe-area-inset-left));
+            padding-right: max(12px, env(safe-area-inset-right));
+        }
+    }
+}

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тестирование - TaskMaster</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/category.css">
+    <link rel="stylesheet" href="css/cards.css">
+</head>
+<body>
+    <main class="main">
+        <div class="category-page">
+            <div class="container">
+                <div class="category-page__header">
+                    <h2 class="category-page__title">🧪 Тестирование (QA)</h2>
+                    <p class="category-page__description">Поиск ошибок, проверка качества, автотесты</p>
+                </div>
+
+                <div class="category__filters">
+                    <select id="sortBy" class="filter__select">
+                        <option value="default">Сортировать по умолчанию</option>
+                        <option value="price-asc">Цена: по возрастанию</option>
+                        <option value="price-desc">Цена: по убыванию</option>
+                    </select>
+                    
+                    <input type="number" id="minPrice" class="filter__input" placeholder="Мин. цена">
+                    <input type="number" id="maxPrice" class="filter__input" placeholder="Макс. цена">
+                    
+                    <button class="filter__button" onclick="filterProducts()">Применить</button>
+                    <button class="filter__button filter__button--clear" onclick="clearFilters()">Сбросить</button>
+                </div>
+
+                <div class="products__grid">
+                    <div class="product-card" data-id="301" data-price="15000">
+                        <a href="testing/website-test.html" class="product-card__link">
+                            <div class="product-card__image">
+                                <img src="/images/website-test.png" alt="Тестирование сайта" style="width:100%;height:100%;object-fit:cover;">
+                            </div>
+                            <div class="product-card__content">
+                                <h3 class="product-card__title">Тестирование сайта</h3>
+                                <p class="product-card__description">Поиск ошибок, проверка функциональности</p>
+                                <div class="product-card__specs">
+                                    <span class="spec">🔍 До 20 страниц</span>
+                                    <span class="spec">🐛 Поиск багов</span>
+                                    <span class="spec">📊 Отчет</span>
+                                </div>
+                                <div class="product-card__footer">
+                                    <div class="product-card__price">15 000 ₽</div>
+                                    <button class="product-card__button" onclick="addToCartFromCard(this)">В корзину</button>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="product-card" data-id="302" data-price="20000">
+                        <a href="testing/ecommerce-test.html" class="product-card__link">
+                            <div class="product-card__image">
+                                <img src="/images/ecommerce-test.png" alt="Тестирование интернет-магазина" style="width:100%;height:100%;object-fit:cover;">
+                            </div>
+                            <div class="product-card__content">
+                                <h3 class="product-card__title">Тестирование интернет-магазина</h3>
+                                <p class="product-card__description">Проверка корзины, оплаты, заказов</p>
+                                <div class="product-card__specs">
+                                    <span class="spec">🛒 Корзина</span>
+                                    <span class="spec">💳 Оплата</span>
+                                    <span class="spec">📦 Заказы</span>
+                                </div>
+                                <div class="product-card__footer">
+                                    <div class="product-card__price">20 000 ₽</div>
+                                    <button class="product-card__button" onclick="addToCartFromCard(this)">В корзину</button>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="product-card" data-id="303" data-price="25000">
+                        <a href="testing/app-test.html" class="product-card__link">
+                            <div class="product-card__image">
+                                <img src="/images/app-test.png" alt="Тестирование мобильного приложения" style="width:100%;height:100%;object-fit:cover;">
+                            </div>
+                            <div class="product-card__content">
+                                <h3 class="product-card__title">Тестирование мобильного приложения</h3>
+                                <p class="product-card__description">iOS/Android, поиск ошибок</p>
+                                <div class="product-card__specs">
+                                    <span class="spec">📱 iOS/Android</span>
+                                    <span class="spec">🐛 Баги</span>
+                                    <span class="spec">📊 Отчет</span>
+                                </div>
+                                <div class="product-card__footer">
+                                    <div class="product-card__price">25 000 ₽</div>
+                                    <button class="product-card__button" onclick="addToCartFromCard(this)">В корзину</button>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="product-card" data-id="305" data-price="35000">
+                        <a href="testing/auto-test.html" class="product-card__link">
+                            <div class="product-card__image">
+                                <img src="/images/auto-test.png" alt="Написание автотестов" style="width:100%;height:100%;object-fit:cover;">
+                            </div>
+                            <div class="product-card__content">
+                                <h3 class="product-card__title">Написание автотестов</h3>
+                                <p class="product-card__description">Автоматизация тестирования (Selenium, Cypress)</p>
+                                <div class="product-card__specs">
+                                    <span class="spec">🤖 Selenium</span>
+                                    <span class="spec">📊 20 сценариев</span>
+                                    <span class="spec">⏱ 7 дней</span>
+                                </div>
+                                <div class="product-card__footer">
+                                    <div class="product-card__price">35 000 ₽</div>
+                                    <button class="product-card__button" onclick="addToCartFromCard(this)">В корзину</button>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="product-card" data-id="306" data-price="25000">
+                        <a href="testing/security-test.html" class="product-card__link">
+                            <div class="product-card__image">
+                                <img src="/images/security-test.png" alt="Тестирование безопасности" style="width:100%;height:100%;object-fit:cover;">
+                            </div>
+                            <div class="product-card__content">
+                                <h3 class="product-card__title">Пентест (тестирование на проникновение)</h3>
+                                <p class="product-card__description">Поиск уязвимостей</p>
+                                <div class="product-card__specs">
+                                    <span class="spec">🔍 Сканирование</span>
+                                    <span class="spec">🐛 Уязвимости</span>
+                                    <span class="spec">📊 Отчет</span>
+                                </div>
+                                <div class="product-card__footer">
+                                    <div class="product-card__price">25 000 ₽</div>
+                                    <button class="product-card__button" onclick="addToCartFromCard(this)">В корзину</button>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script src="js/include.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

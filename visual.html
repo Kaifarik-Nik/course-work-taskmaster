@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Визуальный контент - TaskMaster</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/category.css">
+    <link rel="stylesheet" href="css/cards.css">
+</head>
+<body>
+    <main class="main">
+        <div class="category-page">
+            <div class="container">
+                <div class="category-page__header">
+                    <h2 class="category-page__title">🎨 Визуальный контент</h2>
+                    <p class="category-page__description">Дизайн, 3D-графика, видео, анимация и обработка фото</p>
+                </div>
+
+                <div class="category__filters">
+                    <select id="sortBy" class="filter__select">
+                        <option value="default">Сортировать по умолчанию</option>
+                        <option value="price-asc">Цена: по возрастанию</option>
+                        <option value="price-desc">Цена: по убыванию</option>
+                    </select>
+                    
+                    <input type="number" id="minPrice" class="filter__input" placeholder="Мин. цена">
+                    <input type="number" id="maxPrice" class="filter__input" placeholder="Макс. цена">
+                    
+                    <button class="filter__button" onclick="filterProducts()">Применить</button>
+                    <button class="filter__button filter__button--clear" onclick="clearFilters()">Сбросить</button>
+                </div>
+
+                <div class="products__grid">
+                    <!-- Графический дизайн (2D) -->
+                    <div class="product-card" data-id="1" data-price="15000">
+                        <a href="visual/logo.html" class="product-card__link">
+                            <div class="product-card__image">
+                                <img src="/images/logo.png" alt="Логотип" style="width:100%;height:100%;object-fit:cover;">
+                            </div>
+                            <div class="product-card__content">
+                                <h3 class="product-card__title">Разработка логотипа</h3>
+                                <p class="product-card__description">Уникальный логотип для вашего бренда</p>
+                                <div class="product-card__specs">
+                                    <span class="spec">🎨 3 варианта</span>
+                                    <span class="spec">⏱ 3 дня</span>
+                                    <span class="spec">📁 AI/PNG</span>
+                                </div>
+                                <div class="product-card__footer">
+                                    <div class="product-card__price">15 000 ₽</div>
+                                    <button class="product-card__button" onclick="addToCartFromCard(this)">В корзину</button>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="product-card" data-id="2" data-price="35000">
+                        <a href="visual/branding.html" class="product-card__link">
+                            <div class="product-card__image">
+                                <img src="/images/branding.png" alt="Фирменный стиль" style="width:100%;height:100%;object-fit:cover;">
+                            </div>
+                            <div class="product-card__content">
+                                <h3 class="product-card__title">Фирменный стиль</h3>
+                                <p class="product-card__description">Полный брендбук компании</p>
+                                <div class="product-card__specs">
+                                    <span class="spec">📋 15+ элементов</span>
+                                    <span class="spec">⏱ 7 дней</span>
+                                    <span class="spec">📁 PDF/AI</span>
+                                </div>
+                                <div class="product-card__footer">
+                                    <div class="product-card__price">35 000 ₽</div>
+                                    <button class="product-card__button" onclick="addToCartFromCard(this)">В корзину</button>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="product-card" data-id="3" data-price="45000">
+                        <a href="visual/webdesign.html" class="product-card__link">
+                            <div class="product-card__image">
+                                <img src="/images/webdesign.png" alt="Дизайн сайта" style="width:100%;height:100%;object-fit:cover;">
+                            </div>
+                            <div class="product-card__content">
+                                <h3 class="product-card__title">Дизайн сайта</h3>
+                                <p class="product-card__description">Современный дизайн для вашего сайта</p>
+                                <div class="product-card__specs">
+                                    <span class="spec">📱 Адаптивный</span>
+                                    <span class="spec">🎯 Figma</span>
+                                    <span class="spec">🔄 3 правки</span>
+                                </div>
+                                <div class="product-card__footer">
+                                    <div class="product-card__price">45 000 ₽</div>
+                                    <button class="product-card__button" onclick="addToCartFromCard(this)">В корзину</button>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+                    <!-- 3D-графика -->
+                    <div class="product-card" data-id="6" data-price="20000">
+                        <a href="visual/3d-interior.html" class="product-card__link">
+                            <div class="product-card__image">
+                                <img src="/images/3d-interior.png" alt="3D интерьер" style="width:100%;height:100%;object-fit:cover;">
+                            </div>
+                            <div class="product-card__content">
+                                <h3 class="product-card__title">3D-визуализация интерьера</h3>
+                                <p class="product-card__description">Реалистичная визуализация комнат</p>
+                                <div class="product-card__specs">
+                                    <span class="spec">🏠 3 ракурса</span>
+                                    <span class="spec">✨ Реализм</span>
+                                    <span class="spec">⏱ 5 дней</span>
+                                </div>
+                                <div class="product-card__footer">
+                                    <div class="product-card__price">20 000 ₽</div>
+                                    <button class="product-card__button" onclick="addToCartFromCard(this)">В корзину</button>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="product-card" data-id="7" data-price="15000">
+                        <a href="visual/3d-model.html" class="product-card__link">
+                            <div class="product-card__image">
+                                <img src="/images/3d-model.png" alt="3D модель" style="width:100%;height:100%;object-fit:cover;">
+                            </div>
+                            <div class="product-card__content">
+                                <h3 class="product-card__title">3D-моделирование предметов</h3>
+                                <p class="product-card__description">Модели товаров для презентаций</p>
+                                <div class="product-card__specs">
+                                    <span class="spec">🎯 Высокая детализация</span>
+                                    <span class="spec">📁 OBJ/FBX</span>
+                                    <span class="spec">⏱ 3 дня</span>
+                                </div>
+                                <div class="product-card__footer">
+                                    <div class="product-card__price">15 000 ₽</div>
+                                    <button class="product-card__button" onclick="addToCartFromCard(this)">В корзину</button>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+                    <!-- Видео и анимация -->
+                    <div class="product-card" data-id="10" data-price="12000">
+                        <a href="visual/video-editing.html" class="product-card__link">
+                            <div class="product-card__image">
+                                <img src="/images/video-editing.png" alt="Монтаж видео" style="width:100%;height:100%;object-fit:cover;">
+                            </div>
+                            <div class="product-card__content">
+                                <h3 class="product-card__title">Профессиональный монтаж видео</h3>
+                                <p class="product-card__description">Монтаж роликов для соцсетей</p>
+                                <div class="product-card__specs">
+                                    <span class="spec">✂️ Нарезка</span>
+                                    <span class="spec">🎵 Музыка</span>
+                                    <span class="spec">✨ Эффекты</span>
+                                </div>
+                                <div class="product-card__footer">
+                                    <div class="product-card__price">12 000 ₽</div>
+                                    <button class="product-card__button" onclick="addToCartFromCard(this)">В корзину</button>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="product-card" data-id="11" data-price="10000">
+                        <a href="visual/logo-animation.html" class="product-card__link">
+                            <div class="product-card__image">
+                                <img src="/images/logo-animation.png" alt="Анимация логотипа" style="width:100%;height:100%;object-fit:cover;">
+                            </div>
+                            <div class="product-card__content">
+                                <h3 class="product-card__title">Анимация логотипа</h3>
+                                <p class="product-card__description">Динамичный логотип для видео</p>
+                                <div class="product-card__specs">
+                                    <span class="spec">✨ 2D/3D анимация</span>
+                                    <span class="spec">🎯 MP4/MOV</span>
+                                    <span class="spec">⏱ 3 дня</span>
+                                </div>
+                                <div class="product-card__footer">
+                                    <div class="product-card__price">10 000 ₽</div>
+                                    <button class="product-card__button" onclick="addToCartFromCard(this)">В корзину</button>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="product-card" data-id="12" data-price="15000">
+                        <a href="visual/reels.html" class="product-card__link">
+                            <div class="product-card__image">
+                                <img src="/images/reels.png" alt="Reels/Shorts" style="width:100%;height:100%;object-fit:cover;">
+                            </div>
+                            <div class="product-card__content">
+                                <h3 class="product-card__title">Создание Reels/Shorts</h3>
+                                <p class="product-card__description">Короткие видео для соцсетей</p>
+                                <div class="product-card__specs">
+                                    <span class="spec">📱 Вертикальные</span>
+                                    <span class="spec">🎵 Тренды</span>
+                                    <span class="spec">✂️ 3 ролика</span>
+                                </div>
+                                <div class="product-card__footer">
+                                    <div class="product-card__price">15 000 ₽</div>
+                                    <button class="product-card__button" onclick="addToCartFromCard(this)">В корзину</button>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script src="js/include.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

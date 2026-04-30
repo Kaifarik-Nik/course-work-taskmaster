@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кроссплатформенное приложение - TaskMaster</title>
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/product.css">
+</head>
+<body>
+    <main class="main">
+        <div class="product-page">
+            <div class="container">
+                <div class="product-page__container">
+                    <div class="product__gallery">
+                        <div class="product__main-image">
+                            <img src="../images/crossplatform.png" alt="crossplatform">
+                        </div>
+                    </div>
+
+                    <div class="product__info">
+                        <h1 class="product__title">Кроссплатформенное приложение</h1>
+                        
+                        <div class="product__rating">
+                            <span class="rating__stars">★★★★★</span>
+                            <span class="rating__count">(18 отзывов)</span>
+                        </div>
+
+                        <div class="product__price">150 000 ₽</div>
+
+                        <div class="product__specs">
+                            <h2 class="specs__title">Характеристики услуги:</h2>
+                            <ul class="specs__list">
+                                <li class="specs__item">
+                                    <span class="specs__label">Срок выполнения:</span>
+                                    <span class="specs__value">от 25 дней</span>
+                                </li>
+                                <li class="specs__item">
+                                    <span class="specs__label">Технологии:</span>
+                                    <span class="specs__value">Flutter, React Native</span>
+                                </li>
+                                <li class="specs__item">
+                                    <span class="specs__label">Платформы:</span>
+                                    <span class="specs__value">iOS + Android одновременно</span>
+                                </li>
+                                <li class="specs__item">
+                                    <span class="specs__label">Код:</span>
+                                    <span class="specs__value">Один код для двух платформ</span>
+                                </li>
+                                <li class="specs__item">
+                                    <span class="specs__label">Правки:</span>
+                                    <span class="specs__value">2 бесплатных круга правок</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="product__quantity">
+                            <label for="productQuantity">Количество:</label>
+                            <input type="number" id="productQuantity" class="quantity__input" value="1" min="1" max="10">
+                        </div>
+
+                        <div class="product__actions">
+                            <button class="button button--primary button--large" id="addToCartBtn">Добавить в корзину</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product__description">
+                    <h2 class="description__title">Описание услуги</h2>
+                    <div class="description__content">
+                        <p>Кроссплатформенная разработка — одно приложение для iOS и Android из единого кода. Экономия бюджета и времени при сохранении качества.</p>
+                        
+                        <h3>Что входит в услугу:</h3>
+                        <ul>
+                            <li>Анализ требований и проектирование</li>
+                            <li>Дизайн интерфейса для обеих платформ</li>
+                            <li>Разработка на Flutter/React Native</li>
+                            <li>Адаптация под iOS и Android</li>
+                            <li>Интеграция с API и сервисами</li>
+                            <li>Тестирование на обеих платформах</li>
+                            <li>Подготовка к публикации в магазины</li>
+                        </ul>
+
+                        <h3>Для кого подходит:</h3>
+                        <ul>
+                            <li>Стартапы с ограниченным бюджетом</li>
+                            <li>MVP для тестирования гипотез</li>
+                            <li>Бизнес, которому нужно быстро выйти на оба рынка</li>
+                        </ul>
+
+                        <h3>Процесс работы:</h3>
+                        <ol>
+                            <li>Бриф и анализ требований</li>
+                            <li>Проектирование архитектуры</li>
+                            <li>Дизайн интерфейса</li>
+                            <li>Разработка и интеграция</li>
+                            <li>Тестирование на iOS и Android</li>
+                            <li>Публикация в App Store и Google Play</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <script src="../js/include.js"></script>
+    <script src="../js/main.js"></script>
+    
+    <script>
+        document.getElementById('addToCartBtn').addEventListener('click', function() {
+            const quantity = parseInt(document.getElementById('productQuantity').value) || 1;
+
+            // Получаем ссылку на картинку
+            const productImage = document.querySelector('.product__main-image img');
+            const imageUrl = productImage ? productImage.src : '';
+
+            const product = {
+                id: 203,
+                name: document.querySelector('.product__title').textContent,
+                price: extractPrice(document.querySelector('.product__price').textContent),
+                description: "Сразу на iOS и Android",
+                image: "📱",
+                imageUrl: imageUrl,
+                link: window.location.pathname  // для ссылки на страницу товара
+            };
+            
+            for (let i = 0; i < quantity; i++) {
+                cart.addItem(product);
+            }
+        });
+    </script>
+</body>
+</html>

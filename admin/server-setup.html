@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Настройка серверов - TaskMaster</title>
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/product.css">
+</head>
+<body>
+    <main class="main">
+        <div class="product-page">
+            <div class="container">
+                <div class="product-page__container">
+                    <div class="product__gallery">
+                        <div class="product__main-image">
+                            <img src="../images/server-setup.png" alt="server-setup">
+                        </div>
+                    </div>
+
+
+                    <div class="product__info">
+                        <h1 class="product__title">Настройка серверов</h1>
+                        
+                        <div class="product__rating">
+                            <span class="rating__stars">★★★★★</span>
+                            <span class="rating__count">(34 отзыва)</span>
+                        </div>
+
+                        <div class="product__price">15 000 ₽</div>
+
+                        <div class="product__specs">
+                            <h2 class="specs__title">Характеристики услуги:</h2>
+                            <ul class="specs__list">
+                                <li class="specs__item"><span class="specs__label">Срок выполнения:</span><span class="specs__value">3-5 рабочих дней</span></li>
+                                <li class="specs__item"><span class="specs__label">ОС:</span><span class="specs__value">Linux (Ubuntu, CentOS, Debian), Windows Server</span></li>
+                                <li class="specs__item"><span class="specs__label">Компоненты:</span><span class="specs__value">Web-сервер, PHP, MySQL, PostgreSQL</span></li>
+                                <li class="specs__item"><span class="specs__label">Безопасность:</span><span class="specs__value">Базовая настройка файрвола</span></li>
+                                <li class="specs__item"><span class="specs__label">Правки:</span><span class="specs__value">2 бесплатных круга правок</span></li>
+                            </ul>
+                        </div>
+
+                        <div class="product__quantity">
+                            <label for="productQuantity">Количество:</label>
+                            <input type="number" id="productQuantity" class="quantity__input" value="1" min="1" max="10">
+                        </div>
+
+                        <div class="product__actions">
+                            <button class="button button--primary button--large" id="addToCartBtn">Добавить в корзину</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product__description">
+                    <h2 class="description__title">Описание услуги</h2>
+                    <div class="description__content">
+                        <p>Профессиональная настройка серверов под ваш проект. Установка и конфигурация всего необходимого ПО для стабильной работы.</p>
+                        
+                        <h3>Типы серверов, которые настраиваем:</h3>
+                        <ul>
+                            <li>🖥️ <strong>Выделенные серверы (Dedicated Server)</strong> — полный контроль над железом</li>
+                            <li>📦 <strong>Виртуальные серверы (VPS/VDS)</strong> — оптимальное соотношение цены и качества</li>
+                            <li>☁️ <strong>Облачные серверы</strong> — Yandex.Cloud, AWS, DigitalOcean, Selectel</li>
+                            <li>🏢 <strong>Локальные серверы в офисе</strong> — настройка корпоративной инфраструктуры</li>
+                        </ul>
+
+                        <h3>Что входит в услугу:</h3>
+                        <ul>
+                            <li>Установка и настройка ОС</li>
+                            <li>Настройка веб-сервера (Nginx/Apache)</li>
+                            <li>Установка PHP и расширений</li>
+                            <li>Настройка СУБД (MySQL, PostgreSQL)</li>
+                            <li>Настройка SSL-сертификатов</li>
+                            <li>Базовая настройка файрвола</li>
+                            <li>Настройка автоматических бэкапов</li>
+                            <li>Тестирование и оптимизация</li>
+                        </ul>
+
+                        <h3>Для кого подходит:</h3>
+                        <ul>
+                            <li>Веб-студии и разработчики</li>
+                            <li>Интернет-магазины</li>
+                            <li>Корпоративные проекты</li>
+                            <li>Стартапы</li>
+                        </ul>
+
+                        <h3>Процесс работы:</h3>
+                        <ol>
+                            <li>Доступ к серверу</li>
+                            <li>Установка и настройка ПО</li>
+                            <li>Тестирование работы</li>
+                            <li>Сдача и инструкция</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <script src="../js/include.js"></script>
+    <script src="../js/main.js"></script>
+    
+    <script>
+        document.getElementById('addToCartBtn').addEventListener('click', function() {
+            const quantity = parseInt(document.getElementById('productQuantity').value) || 1;
+
+            // Получаем ссылку на картинку
+            const productImage = document.querySelector('.product__main-image img');
+            const imageUrl = productImage ? productImage.src : '';
+
+            const product = {
+                id: 701,
+                name: document.querySelector('.product__title').textContent,
+                price: extractPrice(document.querySelector('.product__price').textContent),
+                description: "Настройка любых типов серверов под ваш проект",
+                image: "🖥️",
+                imageUrl: imageUrl,
+                link: window.location.pathname  // для ссылки на страницу товара
+            };
+            
+            for (let i = 0; i < quantity; i++) {
+                cart.addItem(product);
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+/* ========== СТРАНИЦА КАТАЛОГА (список категорий) ========== */
+.catalog {
+    padding: 50px 0;
+    background: #f5f5f5;
+}
+
+.catalog__header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.catalog__title {
+    font-size: 36px;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+.catalog__description {
+    font-size: 18px;
+    color: #666;
+}
+
+.catalog__categories-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.catalog-category__card {
+    background: white;
+    border-radius: 10px;
+    padding: 30px 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    text-decoration: none;
+    color: #333;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    border: 1px solid #eee;
+}
+
+.catalog-category__card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    border-color: #3498db;
+}
+
+.catalog-category__icon {
+    font-size: 48px;
+    margin-bottom: 20px;
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 36px;
+}
+
+.catalog-category__title {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.catalog-category__description {
+    color: #666;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* ========== АДАПТИВНОСТЬ КАТАЛОГА ========== */
+@media (max-width: 768px) {
+    .catalog__title {
+        font-size: 28px;
+    }
+    
+    .catalog__description {
+        font-size: 16px;
+    }
+    
+    .catalog__categories-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .catalog-category__card {
+        flex-direction: row;
+        text-align: left;
+        gap: 20px;
+        padding: 20px;
+    }
+    
+    .catalog-category__icon {
+        width: 60px;
+        height: 60px;
+        font-size: 28px;
+        margin-bottom: 0;
+    }
+}

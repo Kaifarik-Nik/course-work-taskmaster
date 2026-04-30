@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Администрирование 1С - TaskMaster</title>
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/product.css">
+</head>
+<body>
+    <main class="main">
+        <div class="product-page">
+            <div class="container">
+                <div class="product-page__container">
+                    <div class="product__gallery">
+                        <div class="product__main-image">
+                            <img src="../images/1c-admin.png" alt="1c-admin">
+                        </div>
+                    </div>
+
+
+                    <div class="product__info">
+                        <h1 class="product__title">Администрирование 1С</h1>
+                        
+                        <div class="product__rating">
+                            <span class="rating__stars">★★★★★</span>
+                            <span class="rating__count">(19 отзывов)</span>
+                        </div>
+
+                        <div class="product__price">20 000 ₽/мес</div>
+
+                        <div class="product__specs">
+                            <h2 class="specs__title">Характеристики услуги:</h2>
+                            <ul class="specs__list">
+                                <li class="specs__item">
+                                    <span class="specs__label">Версии:</span>
+                                    <span class="specs__value">1С:Предприятие 8.3</span>
+                                </li>
+                                <li class="specs__item">
+                                    <span class="specs__label">Конфигурации:</span>
+                                    <span class="specs__value">УНФ, БП, УТ, ЗУП, Розница</span>
+                                </li>
+                                <li class="specs__item">
+                                    <span class="specs__label">Обновления:</span>
+                                    <span class="specs__value">Ежеквартальные</span>
+                                </li>
+                                <li class="specs__item">
+                                    <span class="specs__label">Бэкапы:</span>
+                                    <span class="specs__value">Автоматические</span>
+                                </li>
+                                <li class="specs__item">
+                                    <span class="specs__label">Правки:</span>
+                                    <span class="specs__value">В рамках тарифа</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="product__quantity">
+                            <label for="productQuantity">Количество:</label>
+                            <input type="number" id="productQuantity" class="quantity__input" value="1" min="1" max="10">
+                        </div>
+
+                        <div class="product__actions">
+                            <button class="button button--primary button--large" id="addToCartBtn">Добавить в корзину</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product__description">
+                    <h2 class="description__title">Описание услуги</h2>
+                    <div class="description__content">
+                        <p>Полное администрирование 1С: обновление конфигураций, бэкапы, настройка доступа и решение проблем.</p>
+                        
+                        <h3>Что входит в услугу:</h3>
+                        <ul>
+                            <li>Обновление типовых конфигураций</li>
+                            <li>Настройка прав доступа пользователей</li>
+                            <li>Резервное копирование баз 1С</li>
+                            <li>Восстановление из бэкапов</li>
+                            <li>Оптимизация производительности</li>
+                            <li>Консультации по работе в 1С</li>
+                            <li>Исправление ошибок</li>
+                            <li>Ежемесячный отчет</li>
+                        </ul>
+
+                        <h3>Для кого подходит:</h3>
+                        <ul>
+                            <li>Компании, использующие 1С</li>
+                            <li>Бухгалтерские отделы</li>
+                            <li>Отделы продаж и склад</li>
+                        </ul>
+
+                        <h3>Процесс работы:</h3>
+                        <ol>
+                            <li>Подключение к базе 1С</li>
+                            <li>Ежемесячное обслуживание</li>
+                            <li>Обновление и бэкапы</li>
+                            <li>Решение возникающих проблем</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <script src="../js/include.js"></script>
+    <script src="../js/main.js"></script>
+    
+    <script>
+        document.getElementById('addToCartBtn').addEventListener('click', function() {
+            const quantity = parseInt(document.getElementById('productQuantity').value) || 1;
+
+            // Получаем ссылку на картинку
+            const productImage = document.querySelector('.product__main-image img');
+            const imageUrl = productImage ? productImage.src : '';
+
+            const product = {
+                id: 705,
+                name: document.querySelector('.product__title').textContent,
+                price: extractPrice(document.querySelector('.product__price').textContent),
+                description: "Настройка, обновление, поддержка",
+                image: "📊",
+                imageUrl: imageUrl,
+                link: window.location.pathname  // для ссылки на страницу товара
+            };
+            
+            for (let i = 0; i < quantity; i++) {
+                cart.addItem(product);
+            }
+        });
+    </script>
+</body>
+</html>

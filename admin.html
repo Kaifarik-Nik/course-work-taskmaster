@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Администрирование - TaskMaster</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/category.css">
+    <link rel="stylesheet" href="css/cards.css">
+</head>
+<body>
+    <main class="main">
+        <div class="category-page">
+            <div class="container">
+                <div class="category-page__header">
+                    <h2 class="category-page__title">⚙️ Администрирование</h2>
+                    <p class="category-page__description">Системное администрирование, DevOps, техподдержка, 1С, серверы</p>
+                </div>
+
+                <div class="category__filters">
+                    <select id="sortBy" class="filter__select">
+                        <option value="default">Сортировать по умолчанию</option>
+                        <option value="price-asc">Цена: по возрастанию</option>
+                        <option value="price-desc">Цена: по убыванию</option>
+                    </select>
+                    
+                    <input type="number" id="minPrice" class="filter__input" placeholder="Мин. цена">
+                    <input type="number" id="maxPrice" class="filter__input" placeholder="Макс. цена">
+                    
+                    <button class="filter__button" onclick="filterProducts()">Применить</button>
+                    <button class="filter__button filter__button--clear" onclick="clearFilters()">Сбросить</button>
+                </div>
+
+                <div class="products__grid">
+                    <div class="product-card" data-id="701" data-price="15000">
+                        <a href="admin/server-setup.html" class="product-card__link">
+                            <div class="product-card__image">
+                                <img src="/images/server-setup.png" alt="Настройка серверов" style="width:100%;height:100%;object-fit:cover;">
+                            </div>
+                            <div class="product-card__content">
+                                <h3 class="product-card__title">Настройка серверов</h3>
+                                <p class="product-card__description">Linux/Windows серверы</p>
+                                <div class="product-card__specs">
+                                    <span class="spec">🐧 Linux</span>
+                                    <span class="spec">🪟 Windows</span>
+                                    <span class="spec">🔧 Под ключ</span>
+                                </div>
+                                <div class="product-card__footer">
+                                    <div class="product-card__price">15 000 ₽</div>
+                                    <button class="product-card__button" onclick="addToCartFromCard(this)">В корзину</button>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="product-card" data-id="704" data-price="15000">
+                        <a href="admin/support.html" class="product-card__link">
+                            <div class="product-card__image">
+                                <img src="/images/support.png" alt="Техподдержка сайта" style="width:100%;height:100%;object-fit:cover;">
+                            </div>
+                            <div class="product-card__content">
+                                <h3 class="product-card__title">Техподдержка сайта</h3>
+                                <p class="product-card__description">Обслуживание, обновления</p>
+                                <div class="product-card__specs">
+                                    <span class="spec">🖥️ 1 сайт</span>
+                                    <span class="spec">🔧 24/7</span>
+                                    <span class="spec">📦 1 месяц</span>
+                                </div>
+                                <div class="product-card__footer">
+                                    <div class="product-card__price">15 000 ₽/мес</div>
+                                    <button class="product-card__button" onclick="addToCartFromCard(this)">В корзину</button>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="product-card" data-id="705" data-price="20000">
+                        <a href="admin/1c-admin.html" class="product-card__link">
+                            <div class="product-card__image">
+                                <img src="/images/1c-admin.png" alt="Администрирование 1С" style="width:100%;height:100%;object-fit:cover;">
+                            </div>
+                            <div class="product-card__content">
+                                <h3 class="product-card__title">Администрирование 1С</h3>
+                                <p class="product-card__description">Настройка, обновление, поддержка</p>
+                                <div class="product-card__specs">
+                                    <span class="spec">📊 1С:Предприятие</span>
+                                    <span class="spec">🔄 Обновления</span>
+                                    <span class="spec">📦 1 месяц</span>
+                                </div>
+                                <div class="product-card__footer">
+                                    <div class="product-card__price">20 000 ₽/мес</div>
+                                    <button class="product-card__button" onclick="addToCartFromCard(this)">В корзину</button>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="product-card" data-id="708" data-price="30000">
+                        <a href="admin/cicd.html" class="product-card__link">
+                            <div class="product-card__image">
+                                <img src="/images/cicd.png" alt="Настройка CI/CD" style="width:100%;height:100%;object-fit:cover;">
+                            </div>
+                            <div class="product-card__content">
+                                <h3 class="product-card__title">Настройка CI/CD</h3>
+                                <p class="product-card__description">Автоматизация развертывания</p>
+                                <div class="product-card__specs">
+                                    <span class="spec">🔄 GitLab CI</span>
+                                    <span class="spec">🐳 Docker</span>
+                                    <span class="spec">⏱ 5 дней</span>
+                                </div>
+                                <div class="product-card__footer">
+                                    <div class="product-card__price">30 000 ₽</div>
+                                    <button class="product-card__button" onclick="addToCartFromCard(this)">В корзину</button>
+                                </div>
+                            </div>
+                        </a>                    </div>
+
+                    <div class="product-card" data-id="710" data-price="20000">
+                        <a href="admin/security-audit.html" class="product-card__link">
+                            <div class="product-card__image">
+                                <img src="/images/security-audit.png" alt="Аудит безопасности" style="width:100%;height:100%;object-fit:cover;">
+                            </div>
+                            <div class="product-card__content">
+                                <h3 class="product-card__title">Аудит безопасности</h3>
+                                <p class="product-card__description">Поиск уязвимостей</p>
+                                <div class="product-card__specs">
+                                    <span class="spec">🔍 Проверка</span>
+                                    <span class="spec">📊 Отчет</span>
+                                    <span class="spec">📋 Рекомендации</span>
+                                </div>
+                                <div class="product-card__footer">
+                                    <div class="product-card__price">20 000 ₽</div>
+                                    <button class="product-card__button" onclick="addToCartFromCard(this)">В корзину</button>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script src="js/include.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html> 

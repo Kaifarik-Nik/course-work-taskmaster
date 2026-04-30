@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Переводы - TaskMaster</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/category.css">
+    <link rel="stylesheet" href="css/cards.css">
+</head>
+<body>
+    <main class="main">
+        <div class="category-page">
+            <div class="container">
+                <div class="category-page__header">
+                    <h2 class="category-page__title">🔄 Переводы</h2>
+                    <p class="category-page__description">Письменный и устный перевод, локализация игр и приложений</p>
+                </div>
+
+                <div class="category__filters">
+                    <select id="sortBy" class="filter__select">
+                        <option value="default">Сортировать по умолчанию</option>
+                        <option value="price-asc">Цена: по возрастанию</option>
+                        <option value="price-desc">Цена: по убыванию</option>
+                    </select>
+                    
+                    <input type="number" id="minPrice" class="filter__input" placeholder="Мин. цена">
+                    <input type="number" id="maxPrice" class="filter__input" placeholder="Макс. цена">
+                    
+                    <button class="filter__button" onclick="filterProducts()">Применить</button>
+                    <button class="filter__button filter__button--clear" onclick="clearFilters()">Сбросить</button>
+                </div>
+
+                <div class="products__grid">
+                    <div class="product-card" data-id="501" data-price="1000">
+                        <a href="translate/technical.html" class="product-card__link">
+                            <div class="product-card__image">
+                                <img src="/images/technical-translate.png" alt="Технический перевод" style="width:100%;height:100%;object-fit:cover;">
+                            </div>
+                            <div class="product-card__content">
+                                <h3 class="product-card__title">Технический перевод</h3>
+                                <p class="product-card__description">Инструкции, паспорта, документация</p>
+                                <div class="product-card__specs">
+                                    <span class="spec">📄 1000 знаков</span>
+                                    <span class="spec">🔧 Терминология</span>
+                                    <span class="spec">🌐 EN/RU</span>
+                                </div>
+                                <div class="product-card__footer">
+                                    <div class="product-card__price">1 000 ₽</div>
+                                    <button class="product-card__button" onclick="addToCartFromCard(this)">В корзину</button>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="product-card" data-id="502" data-price="1200">
+                        <a href="translate/legal.html" class="product-card__link">
+                            <div class="product-card__image">
+                                <img src="/images/legal-translate.png" alt="Юридический перевод" style="width:100%;height:100%;object-fit:cover;">
+                            </div>
+                            <div class="product-card__content">
+                                <h3 class="product-card__title">Юридический перевод</h3>
+                                <p class="product-card__description">Договоры, контракты, документы</p>
+                                <div class="product-card__specs">
+                                    <span class="spec">📄 1000 знаков</span>
+                                    <span class="spec">⚖️ Точность</span>
+                                    <span class="spec">🌐 Любые языки</span>
+                                </div>
+                                <div class="product-card__footer">
+                                    <div class="product-card__price">1 200 ₽</div>
+                                    <button class="product-card__button" onclick="addToCartFromCard(this)">В корзину</button>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="product-card" data-id="505" data-price="600">
+                        <a href="translate/business.html" class="product-card__link">
+                            <div class="product-card__image">
+                                <img src="/images/business-translate.png" alt="Бизнес-перевод" style="width:100%;height:100%;object-fit:cover;">
+                            </div>
+                            <div class="product-card__content">
+                                <h3 class="product-card__title">Бизнес-перевод</h3>
+                                <p class="product-card__description">Презентации, письма, коммерческие</p>
+                                <div class="product-card__specs">
+                                    <span class="spec">📄 1000 знаков</span>
+                                    <span class="spec">💼 Деловой</span>
+                                    <span class="spec">🌐 EN/RU/CN</span>
+                                </div>
+                                <div class="product-card__footer">
+                                    <div class="product-card__price">600 ₽</div>
+                                    <button class="product-card__button" onclick="addToCartFromCard(this)">В корзину</button>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="product-card" data-id="507" data-price="5000">
+                        <a href="translate/localization.html" class="product-card__link">
+                            <div class="product-card__image">
+                                <img src="/images/localization.png" alt="Локализация игр и приложений" style="width:100%;height:100%;object-fit:cover;">
+                            </div>
+                            <div class="product-card__content">
+                                <h3 class="product-card__title">Локализация игр и приложений</h3>
+                                <p class="product-card__description">Перевод текста и интерфейса</p>
+                                <div class="product-card__specs">
+                                    <span class="spec">🎮 Любые проекты</span>
+                                    <span class="spec">🔄 Адаптация</span>
+                                    <span class="spec">⏱ От 5 дней</span>
+                                </div>
+                                <div class="product-card__footer">
+                                    <div class="product-card__price">5 000 ₽</div>
+                                    <button class="product-card__button" onclick="addToCartFromCard(this)">В корзину</button>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script src="js/include.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

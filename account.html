@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Личный кабинет - TaskMaster</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/account.css">
+</head>
+<body>
+    <main class="main">
+        <div class="account-page" id="account-page">
+            <div class="account-container">
+                <div class="account-header">
+                    <h1 class="account-title">Личный кабинет</h1>
+                    <button class="logout-btn" id="logoutBtn">Выйти</button>
+                </div>
+
+                <div class="account-grid">
+                    <div class="account-sidebar">
+                        <div class="user-avatar">
+                            <div class="avatar-icon" id="userAvatar">👤</div>
+                            <div class="user-name" id="userName"></div>
+                            <div class="user-email" id="userEmail"></div>
+                        </div>
+                        <ul class="sidebar-menu">
+                            <li><a href="#" data-section="profile" class="active">👤 Профиль</a></li>
+                            <li><a href="#" data-section="orders">📦 Мои заказы</a></li>
+                            <li><a href="#" data-section="favorites">❤️ Избранное</a></li>
+                            <li><a href="#" data-section="settings">⚙️ Настройки</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="account-content">
+                        <div id="profile-section" class="profile-section">
+                            <div class="profile-view" id="profileView">
+                                <h2>Информация о пользователе</h2>
+                                <div class="profile-info">
+                                    <div class="info-field">
+                                        <div class="info-label">Имя и фамилия</div>
+                                        <div class="info-value" id="profile-name"></div>
+                                    </div>
+                                    <div class="info-field">
+                                        <div class="info-label">Email</div>
+                                        <div class="info-value" id="profile-email"></div>
+                                    </div>
+                                    <div class="info-field">
+                                        <div class="info-label">Телефон</div>
+                                        <div class="info-value" id="profile-phone"></div>
+                                    </div>
+                                    <div class="info-field">
+                                        <div class="info-label">Дата регистрации</div>
+                                        <div class="info-value" id="profile-date"></div>
+                                    </div>
+                                </div>
+                                <button class="edit-btn" id="editProfileBtn">Редактировать профиль</button>
+                            </div>
+
+                            <div class="edit-form" id="editForm">
+                                <h2>Редактирование профиля</h2>
+                                <div class="edit-field">
+                                    <label>Имя и фамилия</label>
+                                    <input type="text" id="edit-name">
+                                </div>
+                                <div class="edit-field">
+                                    <label>Телефон</label>
+                                    <input type="tel" id="edit-phone">
+                                </div>
+                                <div class="edit-actions">
+                                    <button class="save-btn" id="saveProfileBtn">Сохранить</button>
+                                    <button class="cancel-btn" id="cancelEditBtn">Отмена</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="orders-section" style="display: none;">
+                            <h2>Мои заказы</h2>
+                            <div id="orders-list"></div>
+                        </div>
+
+                        <div id="favorites-section" style="display: none;">
+                            <h2>Избранное</h2>
+                            <div id="favorites-list"></div>
+                        </div>
+
+                        <div id="settings-section" style="display: none;">
+                            <h2>Настройки аккаунта</h2>
+                            <div class="info-field">
+                                <div class="info-label">Смена пароля</div>
+                                <input type="password" id="new-password" placeholder="Новый пароль" style="width: 100%; padding: 10px; margin-bottom: 10px;">
+                                <input type="password" id="confirm-password" placeholder="Подтвердите пароль" style="width: 100%; padding: 10px; margin-bottom: 10px;">
+                                <button class="edit-btn" id="changePasswordBtn">Изменить пароль</button>
+                            </div>
+                            <div class="info-field" style="margin-top: 30px;">
+                                <div class="info-label">Удаление аккаунта</div>
+                                <button class="logout-btn" id="deleteAccountBtn" style="background: #e74c3c;">Удалить аккаунт</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/include.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

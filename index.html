@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskMaster - Биржа фриланс услуг</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+    <main class="main">
+        <!-- Слайдер -->
+        <section class="slider-section">
+            <div class="container">
+                <div class="slider-container">
+                    <div class="slider-track" id="sliderTrack">
+                        <div class="slider-slide">
+                            <div class="slide-bg" style="background-image: url('images/promotion.png');"></div>
+                            <div class="slide-overlay"></div>
+                            <div class="slide-content">
+                                <span class="slide-badge">🔥 Акция</span>
+                                <h2 class="slide-title">Скидка 20% на первый заказ</h2>
+                                <p class="slide-text">Для новых клиентов при заказе от 10 000 ₽</p>
+                                <a href="catalog.html" class="button button--primary">Заказать →</a>
+                            </div>
+                        </div>
+                        <div class="slider-slide">
+                            <div class="slide-bg" style="background-image: url('images/turnkey-website.png');"></div>
+                            <div class="slide-overlay"></div>
+                            <div class="slide-content">
+                                <span class="slide-badge">🚀 Рекомендуем</span>
+                                <h2 class="slide-title">Разработка сайта под ключ</h2>
+                                <p class="slide-text">от 30 000 ₽. Адаптивный дизайн, админ-панель, SEO</p>
+                                <a href="web.html" class="button button--primary">Подробнее →</a>
+                            </div>
+                        </div>
+                        <div class="slider-slide">
+                            <div class="slide-bg" style="background-image: url('images/startup.png');"></div>
+                            <div class="slide-overlay"></div>
+                            <div class="slide-content">
+                                <span class="slide-badge">⭐️ Успех</span>
+                                <h2 class="slide-title">Помогли стартапу X</h2>
+                                <p class="slide-text">Разработали приложение, которое привлекло 1000+ клиентов</p>
+                                <a href="about.html" class="button button--primary">Читать кейс →</a>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="slider-btn prev" id="sliderPrev">❮</button>
+                    <button class="slider-btn next" id="sliderNext">❯</button>
+                    <div class="slider-dots" id="sliderDots"></div>
+                </div>
+            </div>
+        </section>
+        <!-- Преимущества -->
+        <section class="advantages">
+            <div class="container">
+                <h2 class="section__title">Почему выбирают TaskMaster</h2>
+                <div class="advantages__grid">
+                    <div class="advantage__card">
+                        <div class="advantage__icon">✓</div>
+                        <h3 class="advantage__title">Проверенные исполнители</h3>
+                        <p class="advantage__text">Только квалифицированные специалисты с портфолио и рейтингом</p>
+                    </div>
+                    <div class="advantage__card">
+                        <div class="advantage__icon">💰</div>
+                        <h3 class="advantage__title">Гарантия качества</h3>
+                        <p class="advantage__text">Контролируем сроки и соответствие техническому заданию</p>
+                    </div>
+                    <div class="advantage__card">
+                        <div class="advantage__icon">⚡</div>
+                        <h3 class="advantage__title">Быстрый старт</h3>
+                        <p class="advantage__text">Начинаем работу сразу после оплаты</p>
+                    </div>
+                    <div class="advantage__card">
+                        <div class="advantage__icon">🛡️</div>
+                        <h3 class="advantage__title">Безопасная сделка</h3>
+                        <p class="advantage__text">Оплата только после выполнения работы</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Баннер для специалистов -->
+        <section class="specialist-banner">
+            <div class="container">
+                <div class="banner-specialist">
+                    <div class="banner-specialist__content">
+                        <span class="banner-badge">🔥 Мы в поиске талантов</span>
+                        <h2 class="banner-title">Стань частью команды TaskMaster</h2>
+                        <p class="banner-text">Мы сотрудничаем с ведущими онлайн-школами и IT-академиями. Предоставляем оплачиваемые стажировки, курсы повышения квалификации и карьерный трек до senior-разработчика.</p>
+                        <div class="banner-features">
+                            <div class="feature">📚 Бесплатные курсы</div>
+                            <div class="feature">💰 Оплачиваемая стажировка</div>
+                            <div class="feature">🚀 Карьерный рост</div>
+                            <div class="feature">🤝 Наставничество</div>
+                        </div>
+                        <div class="banner-buttons">
+                            <a href="career.html#learning" class="button button--primary">Стать специалистом</a>
+                            <a href="career.html#partner-help" class="button button--secondary">Узнать о стажировке</a>
+                        </div>
+                    </div>
+                    <div class="banner-specialist__image">
+                        <div class="image-placeholder">👨‍💻</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Популярные категории -->
+        <section class="popular-categories">
+            <div class="container">
+                <h2 class="section__title">Популярные категории</h2>
+                <div class="popular-categories__grid">
+                    <a href="visual.html" class="popular-category__card">
+                        <span class="popular-category__icon">🎨</span>
+                        <span class="popular-category__name">Визуальный контент</span>
+                    </a>
+                    <a href="web.html" class="popular-category__card">
+                        <span class="popular-category__icon">🌐</span>
+                        <span class="popular-category__name">Веб-разработка</span>
+                    </a>
+                    <a href="apps.html" class="popular-category__card">
+                        <span class="popular-category__icon">📱</span>
+                        <span class="popular-category__name">Разработка приложений</span>
+                    </a>
+                    <a href="content.html" class="popular-category__card">
+                        <span class="popular-category__icon">📝</span>
+                        <span class="popular-category__name">Контент и продвижение</span>
+                    </a>
+                    <a href="testing.html" class="popular-category__card">
+                        <span class="popular-category__icon">🧪</span>
+                        <span class="popular-category__name">Тестирование</span>
+                    </a>
+                    <a href="admin.html" class="popular-category__card">
+                        <span class="popular-category__icon">⚙️</span>
+                        <span class="popular-category__name">Администрирование</span>
+                    </a>
+                </div>
+                <div class="categories__more">
+                    <a href="catalog.html" class="button button--secondary">Смотреть все категории</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Промо баннер (новая услуга) -->
+        <section class="promo-banner">
+            <div class="container">
+                <div class="banner-promo">
+                    <div class="banner-promo__content">
+                        <span class="promo-badge">🆕 НОВИНКА</span>
+                        <h2 class="promo-title">SEO-продвижение под ключ</h2>
+                        <p class="promo-text">Выведи свой сайт в ТОП поисковой выдачи за 3 месяца. Комплексный аудит, сбор семантики, оптимизация контента и наращивание ссылочной массы.</p>
+                        <div class="promo-services">
+                            <div class="service-tag">🔍 SEO-аудит</div>
+                            <div class="service-tag">🗝️ Сбор ключей</div>
+                            <div class="service-tag">📄 Оптимизация текстов</div>
+                            <div class="service-tag">🔗 Наращивание ссылок</div>
+                        </div>
+                        <div class="promo-price">
+                            <span class="old-price">25 000 ₽</span>
+                            <span class="new-price">19 900 ₽</span>
+                            <span class="discount">-20%</span>
+                        </div>
+                        <a href="content.html" class="button button--primary">Заказать SEO →</a>
+                    </div>
+                    <div class="banner-promo__image">
+                        <div class="image-placeholder">📈</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Топ услуг месяца -->
+        <section class="top-services-banner">
+            <div class="container">
+                <div class="banner-top">
+                    <div class="banner-top__header">
+                        <h2>🔥 Топ услуг месяца</h2>
+                        <p>Выберите популярную услугу со скидкой до 30%</p>
+                    </div>
+                    <div class="top-services-grid">
+                        <div class="top-service-card">
+                            <div class="service-icon">🎨</div>
+                            <h3>Разработка логотипа</h3>
+                            <div class="service-prices">
+                                <span class="old">15 000 ₽</span>
+                                <span class="new">10 500 ₽</span>
+                            </div>
+                            <span class="service-discount">-30%</span>
+                            <a href="visual/logo.html" class="button button--small">Заказать</a>
+                        </div>
+                        <div class="top-service-card">
+                            <div class="service-icon">🌐</div>
+                            <h3>Сайт-визитка</h3>
+                            <div class="service-prices">
+                                <span class="old">30 000 ₽</span>
+                                <span class="new">22 500 ₽</span>
+                            </div>
+                            <span class="service-discount">-25%</span>
+                            <a href="web/website.html" class="button button--small">Заказать</a>
+                        </div>
+                        <div class="top-service-card">
+                            <div class="service-icon">📱</div>
+                            <h3>iOS приложение</h3>
+                            <div class="service-prices">
+                                <span class="old">200 000 ₽</span>
+                                <span class="new">160 000 ₽</span>
+                            </div>
+                            <span class="service-discount">-20%</span>
+                            <a href="apps/ios.html" class="button button--small">Заказать</a>
+                        </div>
+                        <div class="top-service-card">
+                            <div class="service-icon">🔍</div>
+                            <h3>SEO-продвижение</h3>
+                            <div class="service-prices">
+                                <span class="old">15 000 ₽</span>
+                                <span class="new">12 000 ₽</span>
+                            </div>
+                            <span class="service-discount">-20%</span>
+                            <a href="content/seo-complex.html" class="button button--small">Заказать</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Кейс баннер -->
+        <section class="case-banner">
+            <div class="container">
+                <div class="banner-case">
+                    <div class="banner-case__content">
+                        <span class="case-badge">📊 КЕЙС</span>
+                        <h2 class="case-title">Как мы помогли стартапу "ФрешМаркет"</h2>
+                        <p class="case-text">Разработали интернет-магазин с нуля, настроили контекстную рекламу и SEO. За 3 месяца продажи выросли на 340%.</p>
+                        <div class="case-stats">
+                            <div class="stat">
+                                <span class="stat-number">340%</span>
+                                <span class="stat-label">рост продаж</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number">500+</span>
+                                <span class="stat-label">заказов в месяц</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number">TOP-3</span>
+                                <span class="stat-label">в выдаче</span>
+                            </div>
+                        </div>
+                        <a href="#" class="button button--primary">Смотреть кейс →</a>
+                    </div>
+                    <div class="banner-case__image">
+                        <div class="image-placeholder">📦</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Отзывы -->
+        <section class="reviews">
+            <div class="container">
+                <h2 class="section__title">Что говорят клиенты</h2>
+                <div id="reviewsContainer" class="reviews__grid">
+                    <div class="review__card">
+                        <div class="review__rating">★★★★★</div>
+                        <p class="review__text">"Заказали разработку мобильного приложения. Сделали всё качественно, тестирование провели, баги поправили. Очень довольны!"</p>
+                        <div class="review__author">Анна Петрова, StartupHub</div>
+                        <div class="review__meta"><span class="review__product">Услуга: Мобильное приложение</span><span class="review__date">15.01.2024</span></div>
+                    </div>
+                    <div class="review__card">
+                        <div class="review__rating">★★★★★</div>
+                        <p class="review__text">"Нужен был полный аудит безопасности серверов. Специалисты нашли уязвимости, всё исправили. Теперь спим спокойно."</p>
+                        <div class="review__author">Михаил Соколов, интернет-магазин "Лавочка"</div>
+                        <div class="review__meta"><span class="review__product">Услуга: Аудит безопасности</span><span class="review__date">20.02.2024</span></div>
+                    </div>
+                    <div class="review__card">
+                        <div class="review__rating">★★★★☆</div>
+                        <p class="review__text">"Отличный сервис для поиска исполнителей. Удобно, что всё в одном месте: и дизайн, и тексты, и программирование."</p>
+                        <div class="review__author">Екатерина Власова</div>
+                        <div class="review__meta"><span class="review__product">Услуга: Комплекс услуг</span><span class="review__date">01.03.2024</span></div>
+                    </div>
+                </div>
+                <div class="reviews__more">
+                    <button id="loadMoreReviews" class="button button--secondary">Загрузить ещё отзывы</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Партнёрский баннер -->
+        <section class="partner-banner">
+            <div class="container">
+                <div class="banner-partner">
+                    <div class="banner-partner__content">
+                        <span class="partner-badge">🤝 ПАРТНЕРСТВО</span>
+                        <h2 class="partner-title">Официальный партнер Skillbox и Нетологии</h2>
+                        <p class="partner-text">Наши специалисты проходят обучение и повышение квалификации в ведущих IT-школах. Выпускники курсов получают возможность оплачиваемой стажировки в TaskMaster с последующим трудоустройством.</p>
+                        <div class="partner-logos">
+                            <span class="partner-logo">Skillbox</span>
+                            <span class="partner-logo">Нетология</span>
+                            <span class="partner-logo">Яндекс.Практикум</span>
+                        </div>
+                        <a href="career.html#learning" class="button button--primary">Стать стажером</a>
+                    </div>
+                    <div class="banner-partner__image">
+                        <div class="image-placeholder">🎓</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Блок статистики -->
+        <section class="stats-section" aria-label="Статистика компании">
+            <div class="container">
+                <div class="stats__grid">
+                    <div class="stat__item">
+                        <div class="stat__number">500+</div>
+                        <div class="stat__label">выполненных проектов</div>
+                    </div>
+                    <div class="stat__item">
+                        <div class="stat__number">150+</div>
+                        <div class="stat__label">проверенных специалистов</div>
+                    </div>
+                    <div class="stat__item">
+                        <div class="stat__number">98%</div>
+                        <div class="stat__label">довольных клиентов</div>
+                    </div>
+                    <div class="stat__item">
+                        <div class="stat__number">5 лет</div>
+                        <div class="stat__label">на рынке</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/include.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

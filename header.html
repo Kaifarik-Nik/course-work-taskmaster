@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskMaster Header</title>
+</head>
+<body>
+<header class="header">
+    <div class="container header__container">
+        <div class="header__logo">
+            <a href="/index.html" class="logo__link">
+                <svg class="logo__svg" width="44" height="44" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#667eea"/>
+                            <stop offset="50%" stop-color="#764ba2"/>
+                            <stop offset="100%" stop-color="#667eea"/>
+                        </linearGradient>
+                        <filter id="glow">
+                            <feGaussianBlur in="SourceGraphic" stdDeviation="2" result="blur"/>
+                            <feMerge>
+                                <feMergeNode in="blur"/>
+                                <feMergeNode in="SourceGraphic"/>
+                            </feMerge>
+                        </filter>
+                    </defs>
+                    
+                    <!-- Круглый фон -->
+                    <circle cx="50" cy="50" r="42" fill="url(#gradient)" class="logo__circle"/>
+                    
+                    <!-- Внутреннее свечение -->
+                    <circle cx="50" cy="50" r="42" fill="none" stroke="white" stroke-width="1.5" stroke-opacity="0.3" class="logo__ring"/>
+                    
+                    <!-- Буквы TM -->
+                    <text x="50" y="67" text-anchor="middle" fill="white" font-family="Arial, sans-serif" font-weight="800" font-size="42" letter-spacing="2" class="logo__letters">TM</text>
+                </svg>
+                <span class="logo__text">TaskMaster</span>
+            </a>
+        </div>
+        
+        <nav class="header__nav">
+            <ul class="nav__list">
+                <li class="nav__item"><a href="/index.html" class="nav__link">Главная</a></li>
+                <li class="nav__item"><a href="/catalog.html" class="nav__link">Услуги</a></li>
+                <li class="nav__item"><a href="/about.html" class="nav__link">О нас</a></li>
+                <li class="nav__item"><a href="/career.html" class="nav__link">Карьера</a></li>
+                <li class="nav__item"><a href="/contacts.html" class="nav__link">Контакты</a></li>
+            </ul>
+        </nav>
+        
+        <div class="header__contacts">
+            <a href="tel:+74951234567" class="contacts__phone">+7 (495) 123-45-67</a>
+            <a href="mailto:info@taskmaster.ru" class="contacts__email">info@taskmaster.ru</a>
+        </div>
+        
+        <div class="header__actions">
+            <a href="/cart.html" class="actions__cart">
+                <span class="cart__icon">🛒</span>
+                <span class="cart__count">0</span>
+            </a>
+            <a href="/login.html" id="authLink" class="actions__login">Войти</a>
+        </div>
+    </div>
+</header>
+</body>
+</html>

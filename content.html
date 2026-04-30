@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контент и продвижение - TaskMaster</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/category.css">
+    <link rel="stylesheet" href="css/cards.css">
+</head>
+<body>
+    <main class="main">
+        <div class="category-page">
+            <div class="container">
+                <div class="category-page__header">
+                    <h2 class="category-page__title">📝 Контент и продвижение</h2>
+                    <p class="category-page__description">Тексты, SEO, SMM, маркетинг и реклама</p>
+                </div>
+
+                <div class="category__filters">
+                    <select id="sortBy" class="filter__select">
+                        <option value="default">Сортировать по умолчанию</option>
+                        <option value="price-asc">Цена: по возрастанию</option>
+                        <option value="price-desc">Цена: по убыванию</option>
+                    </select>
+                    
+                    <input type="number" id="minPrice" class="filter__input" placeholder="Мин. цена">
+                    <input type="number" id="maxPrice" class="filter__input" placeholder="Макс. цена">
+                    
+                    <button class="filter__button" onclick="filterProducts()">Применить</button>
+                    <button class="filter__button filter__button--clear" onclick="clearFilters()">Сбросить</button>
+                </div>
+
+                <div class="products__grid">
+                    <div class="product-card" data-id="401" data-price="5000">
+                        <a href="content/texts.html" class="product-card__link">
+                            <div class="product-card__image">
+                                <img src="/images/texts.png" alt="Тексты для сайта" style="width:100%;height:100%;object-fit:cover;">
+                            </div>
+                            <div class="product-card__content">
+                                <h3 class="product-card__title">Тексты для сайта</h3>
+                                <p class="product-card__description">Продающие и информационные тексты</p>
+                                <div class="product-card__specs">
+                                    <span class="spec">📄 10 000 знаков</span>
+                                    <span class="spec">🎯 Уникальность</span>
+                                    <span class="spec">⏱ 3 дня</span>
+                                </div>
+                                <div class="product-card__footer">
+                                    <div class="product-card__price">5 000 ₽</div>
+                                    <button class="product-card__button" onclick="addToCartFromCard(this)">В корзину</button>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="product-card" data-id="402" data-price="3000">
+                        <a href="content/posts.html" class="product-card__link">
+                            <div class="product-card__image">
+                                <img src="/images/posts.png" alt="Посты для соцсетей" style="width:100%;height:100%;object-fit:cover;">
+                            </div>
+                            <div class="product-card__content">
+                                <h3 class="product-card__title">Посты для соцсетей</h3>
+                                <p class="product-card__description">VK, Telegram, Instagram</p>
+                                <div class="product-card__specs">
+                                    <span class="spec">📱 5 постов</span>
+                                    <span class="spec">🎯 Вовлекающие</span>
+                                    <span class="spec">⏱ 2 дня</span>
+                                </div>
+                                <div class="product-card__footer">
+                                    <div class="product-card__price">3 000 ₽</div>
+                                    <button class="product-card__button" onclick="addToCartFromCard(this)">В корзину</button>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="product-card" data-id="404" data-price="10000">
+                        <a href="content/seo-audit.html" class="product-card__link">
+                            <div class="product-card__image">
+                                <img src="/images/seo-audit.png" alt="SEO-аудит" style="width:100%;height:100%;object-fit:cover;">
+                            </div>
+                            <div class="product-card__content">
+                                <h3 class="product-card__title">SEO-аудит сайта</h3>
+                                <p class="product-card__description">Проверка ошибок для поисковиков</p>
+                                <div class="product-card__specs">
+                                    <span class="spec">🔍 Анализ</span>
+                                    <span class="spec">📊 Отчет</span>
+                                    <span class="spec">📋 Рекомендации</span>
+                                </div>
+                                <div class="product-card__footer">
+                                    <div class="product-card__price">10 000 ₽</div>
+                                    <button class="product-card__button" onclick="addToCartFromCard(this)">В корзину</button>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="product-card" data-id="406" data-price="5000">
+                        <a href="content/seo-text.html" class="product-card__link">
+                            <div class="product-card__image">
+                                <img src="/images/seo-text.png" alt="SEO-оптимизация текстов" style="width:100%;height:100%;object-fit:cover;">
+                            </div>
+                            <div class="product-card__content">
+                                <h3 class="product-card__title">SEO-оптимизация текстов</h3>
+                                <p class="product-card__description">Вписать ключи в текст</p>
+                                <div class="product-card__specs">
+                                    <span class="spec">📄 До 10 страниц</span>
+                                    <span class="spec">🔍 Под ключи</span>
+                                    <span class="spec">⏱ 3 дня</span>
+                                </div>
+                                <div class="product-card__footer">
+                                    <div class="product-card__price">5 000 ₽</div>
+                                    <button class="product-card__button" onclick="addToCartFromCard(this)">В корзину</button>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="product-card" data-id="409" data-price="15000">
+                        <a href="content/direct.html" class="product-card__link">
+                            <div class="product-card__image">
+                                <img src="/images/direct.png" alt="Яндекс.Директ" style="width:100%;height:100%;object-fit:cover;">
+                            </div>
+                            <div class="product-card__content">
+                                <h3 class="product-card__title">Настройка Яндекс.Директ</h3>
+                                <p class="product-card__description">Контекстная реклама</p>
+                                <div class="product-card__specs">
+                                    <span class="spec">📊 До 100 ключей</span>
+                                    <span class="spec">🎯 Объявления</span>
+                                    <span class="spec">⏱ 3 дня</span>
+                                </div>
+                                <div class="product-card__footer">
+                                    <div class="product-card__price">15 000 ₽</div>
+                                    <button class="product-card__button" onclick="addToCartFromCard(this)">В корзину</button>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="product-card" data-id="408" data-price="20000">
+                        <a href="content/smm-vk.html" class="product-card__link">
+                            <div class="product-card__image">
+                                <img src="/images/smm-vk.png" alt="Ведение VK" style="width:100%;height:100%;object-fit:cover;">
+                            </div>
+                            <div class="product-card__content">
+                                <h3 class="product-card__title">Ведение группы VK</h3>
+                                <p class="product-card__description">Посты, оформление, общение</p>
+                                <div class="product-card__specs">
+                                    <span class="spec">📱 30 постов</span>
+                                    <span class="spec">📊 Аналитика</span>
+                                    <span class="spec">⏱ Месяц</span>
+                                </div>
+                                <div class="product-card__footer">
+                                    <div class="product-card__price">20 000 ₽/мес</div>
+                                    <button class="product-card__button" onclick="addToCartFromCard(this)">В корзину</button>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script src="js/include.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,181 @@
+/* ========== КАРТОЧКИ ТОВАРОВ ========== */
+.product-card {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    /* ДОБАВЛЕНО: делаем карточку flex-контейнером */
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+.product-card__link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    /* ДОБАВЛЕНО: ссылка занимает всё свободное пространство */
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+/* БЛОК С ФОТО — РАМКА ДЛЯ КАРТИНЫ, БЕЗ СИНЕГО ФОНА */
+.product-card__image {
+    width: 100%;
+    /* Внутренние отступы создают эффект рамки: фото становится меньше ширины блока */
+    padding: 12px;
+    background: #ffffff;  /* белый фон, НЕ синий */
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Стили для самого изображения внутри рамки */
+.product-card__image img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    display: block;
+    border-radius: 8px;   /* лёгкое скругление для эстетики, можно убрать */
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    transition: transform 0.2s ease;
+}
+
+.product-card:hover .product-card__image img {
+    transform: scale(0.98); /* лёгкий эффект при наведении */
+}
+
+/* Если изображение задаётся через background или фон (на всякий случай) */
+.product-card__image[style*="background-image"] {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: #ffffff !important; /* переопределяем синий фон */
+}
+
+.product-card__content {
+    padding: 20px;
+    /* ДОБАВЛЕНО: контент растягивается, прижимая футер к низу */
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.product-card__title {
+    font-size: 18px;
+    margin-bottom: 10px;
+    transition: color 0.3s ease;
+}
+
+.product-card__link:hover .product-card__title {
+    color: #3498db;
+}
+
+.product-card__description {
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 15px;
+    line-height: 1.4;
+}
+
+.product-card__specs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.spec {
+    background: #f0f0f0;
+    padding: 3px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+    color: #666;
+}
+
+/* ДОБАВЛЕНО: блок-обёртка для цены и кнопки, прижимается к низу */
+.product-card__footer {
+    margin-top: auto;
+    padding-top: 10px;
+}
+
+.product-card__price {
+    font-size: 20px;
+    font-weight: bold;
+    color: #27ae60;
+    margin-bottom: 15px;
+}
+
+.product-card__button {
+    width: 100%;
+    margin: 0;
+    padding: 10px;
+    background: #3498db;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.product-card__button:hover {
+    background: #2980b9;
+}
+
+/* Сетка карточек */
+.products__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 30px;
+    margin-top: 30px;
+}
+
+/* ========== ИЗОБРАЖЕНИЯ В КАРТОЧКАХ (ПЕРЕОПРЕДЕЛЕНИЕ) ========== */
+/* Убираем градиент и синий фон полностью */
+.product-card__image {
+    background: #ffffff !important;  /* белый фон вместо синего */
+    padding: 12px;                   /* отступ — рамка для картины */
+}
+
+/* Если вдруг где-то в HTML используется вставка через фон (например, эмодзи/текст) */
+.product-card__image:empty {
+    background: #fafafa !important;
+    color: #aaa;
+    font-size: 32px;
+}
+
+/* Дополнительная защита: никакого синего градиента */
+.product-card__image,
+.product-card__image[style*="background"] {
+    background: #ffffff !important;
+    background-image: none !important;
+}
+
+/* ========== АДАПТИВНОСТЬ КАРТОЧЕК ========== */
+@media (max-width: 768px) {
+    .products__grid {
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: 20px;
+    }
+    
+    .product-card__content {
+        padding: 15px;
+    }
+    
+    .product-card__title {
+        font-size: 16px;
+    }
+    
+    .product-card__price {
+        font-size: 18px;
+    }
+}
