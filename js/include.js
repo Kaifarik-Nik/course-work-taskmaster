@@ -35,7 +35,6 @@ async function loadComponent(componentName, targetPosition) {
             highlightActiveNav();
             updateCartCount();
             updateAuthLink();
-            fixAllLinks();  // ← ДОБАВЛЕНО: исправляем все ссылки после загрузки header
         }
         
         return true;
@@ -82,49 +81,6 @@ function updateAuthLink() {
         authLink.textContent = 'Войти';
         authLink.href = '/login.html';
     }
-}
-
-// ДОБАВЛЕНА НОВАЯ ФУНКЦИЯ: исправление всех ссылок для GitHub Pages
-function fixAllLinks() {
-    // Определяем глубину вложенности текущей страницы
-    const path = window.location.pathname;
-    const pathParts = path.split('/').filter(p => p && p !== '');
-    
-    // Убираем имя репозитория из подсчёта для GitHub Pages
-    let depth = pathParts.length;
-    
-    // Проверяем, находимся ли мы на GitHub Pages
-    const isGitHubPages = window.location.hostname.includes('github.io');
-    
-    if (isGitHubPages && pathParts.length > 0) {
-        // На GitHub Pages: первый сегмент — это имя репозитория
-        // Глубина считается от корня репозитория
-        depth = pathParts.length - 1;
-    }
-    
-    // Создаём префикс для подъёма на нужный уровень
-    const prefix = depth > 0 ? '../'.repeat(depth) : '';
-    
-    // Исправляем все внутренние ссылки, начинающиеся с /
-    document.querySelectorAll('a[href^="/"]').forEach(link => {
-        const originalHref = link.getAttribute('href');
-        // Пропускаем внешние ссылки (http://, https://, //)
-        if (originalHref && originalHref.startsWith('/') && !originalHref.startsWith('//') && !originalHref.startsWith('http')) {
-            // Убираем слеш и добавляем префикс
-            const newHref = prefix + originalHref.slice(1);
-            link.setAttribute('href', newHref);
-            console.log(`Ссылка исправлена: ${originalHref} → ${newHref}`);
-        }
-    });
-    
-    // Также исправляем ссылки на картинки и другие ресурсы, если нужно
-    document.querySelectorAll('img[src^="/"]').forEach(img => {
-        const originalSrc = img.getAttribute('src');
-        if (originalSrc && originalSrc.startsWith('/') && !originalSrc.startsWith('//')) {
-            const newSrc = prefix + originalSrc.slice(1);
-            img.setAttribute('src', newSrc);
-        }
-    });
 }
 
 // Ждем загрузки DOM, затем подключаем компоненты
