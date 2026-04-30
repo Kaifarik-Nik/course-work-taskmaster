@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тестирование интернет-магазина - TaskMaster</title>
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/product.css">
+</head>
+<body>
+    <main class="main">
+        <div class="product-page">
+            <div class="container">
+                <div class="product-page__container">
+                    <div class="product__gallery">
+                        <div class="product__main-image">
+                            <img src="../images/ecommerce-test.png" alt="ecommerce-test">
+                        </div>
+                    </div>
+
+                    <div class="product__info">
+                        <h1 class="product__title">Тестирование интернет-магазина</h1>
+                        
+                        <div class="product__rating">
+                            <span class="rating__stars">★★★★★</span>
+                            <span class="rating__count">(27 отзывов)</span>
+                        </div>
+
+                        <div class="product__price">20 000 ₽</div>
+
+                        <div class="product__specs">
+                            <h2 class="specs__title">Характеристики услуги:</h2>
+                            <ul class="specs__list">
+                                <li class="specs__item">
+                                    <span class="specs__label">Срок выполнения:</span>
+                                    <span class="specs__value">5-7 рабочих дней</span>
+                                </li>
+                                <li class="specs__item">
+                                    <span class="specs__label">Объем:</span>
+                                    <span class="specs__value">до 50 товаров</span>
+                                </li>
+                                <li class="specs__item">
+                                    <span class="specs__label">Ключевые проверки:</span>
+                                    <span class="specs__value">Корзина, оплата, заказы</span>
+                                </li>
+                                <li class="specs__item">
+                                    <span class="specs__label">Результат:</span>
+                                    <span class="specs__value">Детальный отчет</span>
+                                </li>
+                                <li class="specs__item">
+                                    <span class="specs__label">Правки:</span>
+                                    <span class="specs__value">Повторное тестирование</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="product__quantity">
+                            <label for="productQuantity">Количество:</label>
+                            <input type="number" id="productQuantity" class="quantity__input" value="1" min="1" max="10">
+                        </div>
+
+                        <div class="product__actions">
+                            <button class="button button--primary button--large" id="addToCartBtn">Добавить в корзину</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product__description">
+                    <h2 class="description__title">Описание услуги</h2>
+                    <div class="description__content">
+                        <p>Специализированное тестирование интернет-магазина. Проверка всего цикла покупки: от выбора товара до получения подтверждения заказа.</p>
+                        
+                        <h3>Что входит в услугу:</h3>
+                        <ul>
+                            <li>Проверка каталога и карточек товаров</li>
+                            <li>Тестирование корзины (добавление, удаление, изменение количества)</li>
+                            <li>Проверка оформления заказа (все шаги)</li>
+                            <li>Тестирование платежных систем</li>
+                            <li>Проверка способов доставки</li>
+                            <li>Тестирование личного кабинета покупателя</li>
+                            <li>Проверка email и SMS-уведомлений</li>
+                            <li>Тестирование админ-панели (управление заказами)</li>
+                        </ul>
+
+                        <h3>Для кого подходит:</h3>
+                        <ul>
+                            <li>Владельцы интернет-магазинов</li>
+                            <li>Разработчики e-commerce проектов</li>
+                            <li>Маркетплейсы</li>
+                        </ul>
+
+                        <h3>Процесс работы:</h3>
+                        <ol>
+                            <li>Анализ процессов магазина</li>
+                            <li>Проведение тестирования</li>
+                            <li>Составление отчета</li>
+                            <li>Повторное тестирование после правок</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <script src="../js/include.js"></script>
+    <script src="../js/main.js"></script>
+    
+    <script>
+        document.getElementById('addToCartBtn').addEventListener('click', function() {
+            const quantity = parseInt(document.getElementById('productQuantity').value) || 1;
+
+            // Получаем ссылку на картинку
+            const productImage = document.querySelector('.product__main-image img');
+            const imageUrl = productImage ? productImage.src : '';
+
+            const product = {
+                id: 302,
+                name: document.querySelector('.product__title').textContent,
+                price: extractPrice(document.querySelector('.product__price').textContent),
+                description: "Проверка корзины, оплаты, заказов",
+                image: "🛒",
+                imageUrl: imageUrl,
+                link: window.location.pathname  // для ссылки на страницу товара
+            };
+            
+            for (let i = 0; i < quantity; i++) {
+                cart.addItem(product);
+            }
+        });
+    </script>
+</body>
+</html>
