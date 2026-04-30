@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRM для бизнеса - TaskMaster</title>
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/product.css">
+</head>
+<body>
+    <main class="main">
+        <div class="product-page">
+            <div class="container">
+                <div class="product-page__container">
+                    <div class="product__gallery">
+                        <div class="product__main-image">
+                            <img src="../images/crm.png" alt="crm">
+                        </div>
+                    </div>
+
+                    <div class="product__info">
+                        <h1 class="product__title">CRM для бизнеса</h1>
+                        
+                        <div class="product__rating">
+                            <span class="rating__stars">★★★★★</span>
+                            <span class="rating__count">(9 отзывов)</span>
+                        </div>
+
+                        <div class="product__price">120 000 ₽</div>
+
+                        <div class="product__specs">
+                            <h2 class="specs__title">Характеристики услуги:</h2>
+                            <ul class="specs__list">
+                                <li class="specs__item">
+                                    <span class="specs__label">Срок выполнения:</span>
+                                    <span class="specs__value">20-30 рабочих дней</span>
+                                </li>
+                                <li class="specs__item">
+                                    <span class="specs__label">Пользователи:</span>
+                                    <span class="specs__value">Неограниченно</span>
+                                </li>
+                                <li class="specs__item">
+                                    <span class="specs__label">Интеграции:</span>
+                                    <span class="specs__value">Сайт, телефония, почта</span>
+                                </li>
+                                <li class="specs__item">
+                                    <span class="specs__label">Отчеты:</span>
+                                    <span class="specs__value">Автоматические дашборды</span>
+                                </li>
+                                <li class="specs__item">
+                                    <span class="specs__label">Поддержка:</span>
+                                    <span class="specs__value">3 месяца бесплатно</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="product__quantity">
+                            <label for="productQuantity">Количество:</label>
+                            <input type="number" id="productQuantity" class="quantity__input" value="1" min="1" max="10">
+                        </div>
+
+                        <div class="product__actions">
+                            <button class="button button--primary button--large" id="addToCartBtn">Добавить в корзину</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product__description">
+                    <h2 class="description__title">Описание услуги</h2>
+                    <div class="description__content">
+                        <p>Индивидуальная CRM-система для управления клиентами, сделками и продажами. Автоматизация бизнес-процессов и аналитика для роста вашей компании.</p>
+                        
+                        <h3>Что входит в услугу:</h3>
+                        <ul>
+                            <li>Управление клиентами и контактами</li>
+                            <li>Воронка продаж и сделки</li>
+                            <li>Задачи и напоминания</li>
+                            <li>Интеграция с сайтом (заявки в CRM)</li>
+                            <li>Интеграция с телефонией и почтой</li>
+                            <li>Дашборды и отчеты</li>
+                            <li>Роли и права доступа</li>
+                            <li>API для интеграций</li>
+                        </ul>
+
+                        <h3>Для кого подходит:</h3>
+                        <ul>
+                            <li>Отделы продаж</li>
+                            <li>Руководители и собственники</li>
+                            <li>Компании с большим потоком клиентов</li>
+                            <li>Сервисные центры</li>
+                        </ul>
+
+                        <h3>Процесс работы:</h3>
+                        <ol>
+                            <li>Анализ бизнес-процессов</li>
+                            <li>Проектирование архитектуры CRM</li>
+                            <li>Разработка и настройка</li>
+                            <li>Интеграции с сервисами</li>
+                            <li>Тестирование и запуск</li>
+                            <li>Обучение сотрудников</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <script src="../js/include.js"></script>
+    <script src="../js/main.js"></script>
+    
+    <script>
+        document.getElementById('addToCartBtn').addEventListener('click', function() {
+            const quantity = parseInt(document.getElementById('productQuantity').value) || 1;
+
+            // Получаем ссылку на картинку
+            const productImage = document.querySelector('.product__main-image img');
+            const imageUrl = productImage ? productImage.src : '';
+
+            const product = {
+                id: 105,
+                name: document.querySelector('.product__title').textContent,
+                price: extractPrice(document.querySelector('.product__price').textContent),
+                description: "Система учета клиентов и сделок",
+                image: "📊",
+                imageUrl: imageUrl,
+                link: window.location.pathname  // для ссылки на страницу товара
+            };
+            
+            for (let i = 0; i < quantity; i++) {
+                cart.addItem(product);
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Backend разработка - TaskMaster</title>
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/product.css">
+</head>
+<body>
+    <main class="main">
+        <div class="product-page">
+            <div class="container">
+                <div class="product-page__container">
+                    <div class="product__gallery">
+                        <div class="product__main-image">
+                            <img src="../images/backend.png" alt="backend">
+                        </div>
+                    </div>
+
+                    <div class="product__info">
+                        <h1 class="product__title">Backend разработка</h1>
+                        
+                        <div class="product__rating">
+                            <span class="rating__stars">★★★★★</span>
+                            <span class="rating__count">(16 отзывов)</span>
+                        </div>
+
+                        <div class="product__price">50 000 ₽</div>
+
+                        <div class="product__specs">
+                            <h2 class="specs__title">Характеристики услуги:</h2>
+                            <ul class="specs__list">
+                                <li class="specs__item">
+                                    <span class="specs__label">Срок выполнения:</span>
+                                    <span class="specs__value">от 7 дней</span>
+                                </li>
+                                <li class="specs__item">
+                                    <span class="specs__label">Технологии:</span>
+                                    <span class="specs__value">PHP, Python, Node.js</span>
+                                </li>
+                                <li class="specs__item">
+                                    <span class="specs__label">Базы данных:</span>
+                                    <span class="specs__value">MySQL, PostgreSQL, MongoDB</span>
+                                </li>
+                                <li class="specs__item">
+                                    <span class="specs__label">API:</span>
+                                    <span class="specs__value">REST / GraphQL</span>
+                                </li>
+                                <li class="specs__item">
+                                    <span class="specs__label">Безопасность:</span>
+                                    <span class="specs__value">Защита от атак</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="product__quantity">
+                            <label for="productQuantity">Количество:</label>
+                            <input type="number" id="productQuantity" class="quantity__input" value="1" min="1" max="10">
+                        </div>
+
+                        <div class="product__actions">
+                            <button class="button button--primary button--large" id="addToCartBtn">Добавить в корзину</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product__description">
+                    <h2 class="description__title">Описание услуги</h2>
+                    <div class="description__content">
+                        <p>Backend-разработка — создание серверной части веб-приложений, API, баз данных и бизнес-логики. Надежное и масштабируемое решение для вашего проекта.</p>
+                        
+                        <h3>Что входит в услугу:</h3>
+                        <ul>
+                            <li>Разработка серверной логики</li>
+                            <li>Проектирование и создание баз данных</li>
+                            <li>Разработка REST / GraphQL API</li>
+                            <li>Авторизация и аутентификация</li>
+                            <li>Интеграция со сторонними сервисами</li>
+                            <li>Оптимизация производительности</li>
+                            <li>Обеспечение безопасности</li>
+                            <li>Документация API</li>
+                        </ul>
+
+                        <h3>Для кого подходит:</h3>
+                        <ul>
+                            <li>Веб-студии (аутсорс)</li>
+                            <li>Стартапы и IT-проекты</li>
+                            <li>Мобильные приложения (API)</li>
+                            <li>Крупные веб-проекты</li>
+                        </ul>
+
+                        <h3>Процесс работы:</h3>
+                        <ol>
+                            <li>Анализ требований</li>
+                            <li>Проектирование архитектуры</li>
+                            <li>Разработка API и бизнес-логики</li>
+                            <li>Интеграция с БД</li>
+                            <li>Тестирование и оптимизация</li>
+                            <li>Сдача и документация</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <script src="../js/include.js"></script>
+    <script src="../js/main.js"></script>
+    
+    <script>
+        document.getElementById('addToCartBtn').addEventListener('click', function() {
+            const quantity = parseInt(document.getElementById('productQuantity').value) || 1;
+
+            // Получаем ссылку на картинку
+            const productImage = document.querySelector('.product__main-image img');
+            const imageUrl = productImage ? productImage.src : '';
+
+            const product = {
+                id: 107,
+                name: document.querySelector('.product__title').textContent,
+                price: extractPrice(document.querySelector('.product__price').textContent),
+                description: "API, базы данных, бизнес-логика",
+                image: "⚙️",
+                imageUrl: imageUrl,
+                link: window.location.pathname  // для ссылки на страницу товара
+            };
+            
+            for (let i = 0; i < quantity; i++) {
+                cart.addItem(product);
+            }
+        });
+    </script>
+</body>
+</html>

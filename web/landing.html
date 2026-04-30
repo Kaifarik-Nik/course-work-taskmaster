@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Landing Page - TaskMaster</title>
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/product.css">
+</head>
+<body>
+    <main class="main">
+        <div class="product-page">
+            <div class="container">
+                <div class="product-page__container">
+                    <div class="product__gallery">
+                        <div class="product__main-image">
+                            <img src="../images/landing.png" alt="landing">
+                        </div>
+                    </div>
+
+                    <div class="product__info">
+                        <h1 class="product__title">Landing Page</h1>
+                        
+                        <div class="product__rating">
+                            <span class="rating__stars">★★★★★</span>
+                            <span class="rating__count">(31 отзыв)</span>
+                        </div>
+
+                        <div class="product__price">25 000 ₽</div>
+
+                        <div class="product__specs">
+                            <h2 class="specs__title">Характеристики услуги:</h2>
+                            <ul class="specs__list">
+                                <li class="specs__item">
+                                    <span class="specs__label">Срок выполнения:</span>
+                                    <span class="specs__value">4 рабочих дня</span>
+                                </li>
+                                <li class="specs__item">
+                                    <span class="specs__label">Количество страниц:</span>
+                                    <span class="specs__value">1 страница (одностраничный)</span>
+                                </li>
+                                <li class="specs__item">
+                                    <span class="specs__label">Адаптив:</span>
+                                    <span class="specs__value">Да (все устройства)</span>
+                                </li>
+                                <li class="specs__item">
+                                    <span class="specs__label">Конверсия:</span>
+                                    <span class="specs__value">Высокая, продающий дизайн</span>
+                                </li>
+                                <li class="specs__item">
+                                    <span class="specs__label">Правки:</span>
+                                    <span class="specs__value">2 бесплатных круга правок</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="product__quantity">
+                            <label for="productQuantity">Количество:</label>
+                            <input type="number" id="productQuantity" class="quantity__input" value="1" min="1" max="10">
+                        </div>
+
+                        <div class="product__actions">
+                            <button class="button button--primary button--large" id="addToCartBtn">Добавить в корзину</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product__description">
+                    <h2 class="description__title">Описание услуги</h2>
+                    <div class="description__content">
+                        <p>Landing Page (посадочная страница) - это одностраничный сайт, созданный для продажи одного товара, услуги или сбора заявок. Максимальная конверсия при минимальных затратах.</p>
+                        
+                        <h3>Что входит в услугу:</h3>
+                        <ul>
+                            <li>Анализ целевой аудитории</li>
+                            <li>Разработка продающей структуры</li>
+                            <li>Создание прототипа</li>
+                            <li>Дизайн и верстка</li>
+                            <li>Формы захвата лидов</li>
+                            <li>Анимация и интерактивные элементы</li>
+                            <li>Базовая SEO-оптимизация</li>
+                            <li>Настройка метрик и целей</li>
+                        </ul>
+
+                        <h3>Для кого подходит:</h3>
+                        <ul>
+                            <li>Запуск нового продукта</li>
+                            <li>Акции и спецпредложения</li>
+                            <li>Сбор контактов и заявок</li>
+                            <li>Тестирование спроса</li>
+                        </ul>
+
+                        <h3>Процесс работы:</h3>
+                        <ol>
+                            <li>Бриф и анализ</li>
+                            <li>Разработка структуры</li>
+                            <li>Дизайн и согласование</li>
+                            <li>Верстка и программирование</li>
+                            <li>Запуск и настройка аналитики</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <script src="../js/include.js"></script>
+    <script src="../js/main.js"></script>
+    
+    <script>
+        document.getElementById('addToCartBtn').addEventListener('click', function() {
+            const quantity = parseInt(document.getElementById('productQuantity').value) || 1;
+
+            // Получаем ссылку на картинку
+            const productImage = document.querySelector('.product__main-image img');
+            const imageUrl = productImage ? productImage.src : '';
+
+            const product = {
+                id: 103,
+                name: document.querySelector('.product__title').textContent,
+                price: extractPrice(document.querySelector('.product__price').textContent),
+                description: "Одностраничный сайт для продажи",
+                image: "📈",
+                imageUrl: imageUrl,
+                link: window.location.pathname  // для ссылки на страницу товара
+            };
+            
+            for (let i = 0; i < quantity; i++) {
+                cart.addItem(product);
+            }
+        });
+    </script>
+</body>
+</html>

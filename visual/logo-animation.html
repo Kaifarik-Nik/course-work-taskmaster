@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Анимация логотипа - TaskMaster</title>
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/product.css">
+</head>
+<body>
+    <main class="main">
+        <div class="product-page">
+            <div class="container">
+                <div class="product-page__container">
+                    <div class="product__gallery">
+                        <div class="product__main-image">
+                            <img src="../images/logo-animation.png" alt="logo-animation">
+                        </div>
+                    </div>
+
+                    <div class="product__info">
+                        <h1 class="product__title">Анимация логотипа</h1>
+                        
+                        <div class="product__rating">
+                            <span class="rating__stars">★★★★★</span>
+                            <span class="rating__count">(10 отзывов)</span>
+                        </div>
+
+                        <div class="product__price">10 000 ₽</div>
+
+                        <div class="product__specs">
+                            <h2 class="specs__title">Характеристики услуги:</h2>
+                            <ul class="specs__list">
+                                <li class="specs__item">
+                                    <span class="specs__label">Срок выполнения:</span>
+                                    <span class="specs__value">3 рабочих дня</span>
+                                </li>
+                                <li class="specs__item">
+                                    <span class="specs__label">Тип анимации:</span>
+                                    <span class="specs__value">2D/3D</span>
+                                </li>
+                                <li class="specs__item">
+                                    <span class="specs__label">Длительность:</span>
+                                    <span class="specs__value">5-10 секунд</span>
+                                </li>
+                                <li class="specs__item">
+                                    <span class="specs__label">Форматы:</span>
+                                    <span class="specs__value">MP4, MOV, GIF</span>
+                                </li>
+                                <li class="specs__item">
+                                    <span class="specs__label">Правки:</span>
+                                    <span class="specs__value">2 круга правок</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="product__quantity">
+                            <label for="productQuantity">Количество:</label>
+                            <input type="number" id="productQuantity" class="quantity__input" value="1" min="1" max="10">
+                        </div>
+
+                        <div class="product__actions">
+                            <button class="button button--primary button--large" id="addToCartBtn">Добавить в корзину</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product__description">
+                    <h2 class="description__title">Описание услуги</h2>
+                    <div class="description__content">
+                        <p>Анимация логотипа — это оживление вашего бренда. Динамичный и запоминающийся анимированный логотип для видео-интро, заставок, презентаций и соцсетей.</p>
+                        
+                        <h3>Что входит в услугу:</h3>
+                        <ul>
+                            <li>Разработка концепции анимации</li>
+                            <li>2D или 3D анимация логотипа</li>
+                            <li>Подбор фоновой музыки и звуковых эффектов</li>
+                            <li>Синхронизация с аудиодорожкой</li>
+                            <li>Экспорт в нужных форматах</li>
+                        </ul>
+
+                        <h3>Для кого подходит:</h3>
+                        <ul>
+                            <li>YouTube каналы (интро)</li>
+                            <li>Корпоративные презентации</li>
+                            <li>Рекламные ролики</li>
+                            <li>Социальные сети</li>
+                        </ul>
+
+                        <h3>Процесс работы:</h3>
+                        <ol>
+                            <li>Предоставление логотипа в векторном формате</li>
+                            <li>Выбор стиля анимации</li>
+                            <li>Создание черновой анимации</li>
+                            <li>Согласование и правки</li>
+                            <li>Финальный рендер и сдача</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script src="../js/include.js"></script>
+    <script src="../js/main.js"></script>
+    <script>
+        document.getElementById('addToCartBtn').addEventListener('click', function() {
+            const quantity = parseInt(document.getElementById('productQuantity').value) || 1;
+
+            // Получаем ссылку на картинку
+            const productImage = document.querySelector('.product__main-image img');
+            const imageUrl = productImage ? productImage.src : '';
+
+            const product = {
+                id: 11,
+                name: document.querySelector('.product__title').textContent,
+                price: extractPrice(document.querySelector('.product__price').textContent),
+                description: "Анимация логотипа для видео",
+                image: "🎬",
+                imageUrl: imageUrl,
+                link: window.location.pathname  // для ссылки на страницу товара
+            };
+            
+            for (let i = 0; i < quantity; i++) {
+                cart.addItem(product);
+            }
+        });
+    </script>
+</body>
+</html>
